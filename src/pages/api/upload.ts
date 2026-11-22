@@ -1,6 +1,6 @@
 export const prerender = false;
 
-import { verifyAdminSessionToken, hmacSignHex } from '../../lib/auth';
+import { verifyAdminSessionToken, sha1Hex } from '../../lib/auth';
 import { getEnv } from '../../lib/env';
 
 // ─── Allowed MIME types ───
@@ -66,7 +66,7 @@ export async function POST({ request }: { request: Request }) {
             const timestamp = Math.floor(Date.now() / 1000).toString();
             const folder = 'kinbo_media';
             const signaturePayload = `folder=${folder}&timestamp=${timestamp}${apiSecret}`;
-            const signature = await hmacSignHex(apiSecret, signaturePayload);
+            const signature = await sha1Hex(signaturePayload);
 
             uploadFormData.append('folder', folder);
             uploadFormData.append('timestamp', timestamp);

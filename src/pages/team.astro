@@ -77,7 +77,6 @@ if (!teamAssets.members || teamAssets.members.length === 0) {
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {teamAssets.members.map((member: any, i: number) => (
         <div
-          key={member.name || i}
           class="bg-[#111111] border border-[rgba(244,243,239,0.14)] rounded-[6px] p-6 flex flex-col justify-between group hover:border-[#D9261C] transition-colors"
         >
           <div>

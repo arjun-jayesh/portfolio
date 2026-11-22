@@ -95,7 +95,11 @@ function DragDropZone({ onUpload, accept = 'image/*,video/*,.gif', multiple = fa
     );
 }
 
-export default function AdminInterface() {
+interface AdminInterfaceProps {
+    csrfToken?: string;
+}
+
+export default function AdminInterface({ csrfToken }: AdminInterfaceProps = {}) {
     const [activeTab, setActiveTab] = useState<"blog" | "bulk_blog" | "home" | "ideas" | "products" | "enterprise" | "redirects" | "service_leads" | "services_config" | "team" | "events" | "seo" | "showcase">("blog");
     const [bulkText, setBulkText] = useState("");
     const [parsedBlogs, setParsedBlogs] = useState<any[]>([]);

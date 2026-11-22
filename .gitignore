@@ -37,6 +37,6 @@ CHECKPOINT.md
 kinbo_ad_context.txt
 node_modules_cleanup_note.md
 test-cloudinary.cjs
-tests/
+tests/multilang_suite/
 v2/
 __pycache__/

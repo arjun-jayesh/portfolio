@@ -61,7 +61,7 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   </noscript>
 
   <!-- Structured Data: Organization, WebSite, Service, and FAQPage -->
-  <script type="application/ld+json">
+  <script is:inline type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -2664,7 +2664,7 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   <!-- =========================================================================
        PRODUCTION VANILLA JS (ZERO EXTERNAL LIBS, ZERO INLINE HANDLERS)
        ========================================================================= -->
-  <script>
+  <script is:inline>
     (function () {
       'use strict';
 
@@ -2694,8 +2694,10 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 
       /* Wire Static WhatsApp Links Cleanly */
       const defaultWaMsg = document.body.dataset.waMessage || 'Hi kinbo, I would like to talk directly to an engineer about a software project.';
-      document.getElementById('closingWaLink').href = buildWaUrl(defaultWaMsg);
-      document.getElementById('mobileBarWa').href = buildWaUrl(defaultWaMsg);
+      const closingWa = document.getElementById('closingWaLink');
+      if (closingWa) closingWa.href = buildWaUrl(defaultWaMsg);
+      const mobileWa = document.getElementById('mobileBarWa');
+      if (mobileWa) mobileWa.href = buildWaUrl(defaultWaMsg);
 
       /* -----------------------------------------------------------------------
          1. CSP-SAFE IMAGE FALLBACK HANDLERS (ZERO INLINE onerror)
@@ -3495,7 +3497,7 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 
     // WebMCP (Web Model Context Protocol) Browser Agent Tool Registration
     if (typeof window !== 'undefined') {
-      const mc = (window as any).modelContext || (navigator as any).modelContext || (document as any).modelContext;
+      const mc = window.modelContext || navigator.modelContext || document.modelContext;
       if (mc && typeof mc.registerTool === 'function') {
         mc.registerTool({
           name: "kinbo_estimate_project",

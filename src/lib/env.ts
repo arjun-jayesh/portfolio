@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 const EnvSchema = z.object({
   PUBLIC_SUPABASE_URL: z.string().url().default('https://mwwvycnuyqfoscwizbhk.supabase.co'),
-  PUBLIC_SUPABASE_ANON_KEY: z.string().min(1).default(''),
+  PUBLIC_SUPABASE_ANON_KEY: z.string().default('placeholder_anon_key'),
   SUPABASE_SERVICE_ROLE_KEY: z.string().optional(),
   ADMIN_PASSWORD: z.string().min(1).default('local'),
   ADMIN_PASSWORD_HASH: z.string().optional(),
@@ -58,8 +58,14 @@ export function validateEnv(): EnvConfig {
   const parsed = EnvSchema.safeParse(raw);
   if (!parsed.success) {
     console.error('CRITICAL: Environment validation failed:', parsed.error.format());
-    return EnvSchema.parse({});
+    return EnvSchema.parse({ PUBLIC_SUPABASE_ANON_KEY: 'placeholder_anon_key' });
   }
+
+  const isProd = getEnv('NODE_ENV') === 'production' || (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.PROD);
+  if (isProd && parsed.data.ADMIN_PASSWORD === 'local') {
+    console.warn('SECURITY ALERT: ADMIN_PASSWORD is set to default "local". Please configure a strong secret before production deployment.');
+  }
+
   return parsed.data;
 }
 

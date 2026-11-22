@@ -18,15 +18,15 @@ const Icons = {
 };
 
 export default function UserProfile() {
-  const [user, setUser] = useState(null);
-  const [profile, setProfile] = useState({});
+  const [user, setUser] = useState<any>(null);
+  const [profile, setProfile] = useState<any>({});
   const [loading, setLoading] = useState(true);
-  const [purchases, setPurchases] = useState([]);
-  const [events, setEvents] = useState([]);
+  const [purchases, setPurchases] = useState<any[]>([]);
+  const [events, setEvents] = useState<any[]>([]);
   const [purchasesLoading, setPurchasesLoading] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
   const [isEditing, setIsEditing] = useState(false);
-  const [editForm, setEditForm] = useState({ display_name: '', bio: '', photo_url: '', twitter: '', linkedin: '' });
+  const [editForm, setEditForm] = useState<any>({ display_name: '', bio: '', photo_url: '', twitter: '', linkedin: '' });
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
@@ -42,7 +42,7 @@ export default function UserProfile() {
     return () => unsubscribe();
   }, []);
 
-  const syncAndFetchProfile = async (fbUser) => {
+  const syncAndFetchProfile = async (fbUser: any) => {
     try {
       const res = await fetch('/api/user/profile', {
         method: 'POST',
@@ -71,7 +71,7 @@ export default function UserProfile() {
     setLoading(false);
   };
 
-  const fetchPurchases = async (email) => {
+  const fetchPurchases = async (email: string) => {
     setPurchasesLoading(true);
     try {
       const res = await fetch(`/api/user/purchases?email=${encodeURIComponent(email)}`);
@@ -93,7 +93,7 @@ export default function UserProfile() {
     }
   };
 
-  const saveProfile = async (e) => {
+  const saveProfile = async (e: any) => {
     e.preventDefault();
     try {
       const res = await fetch('/api/user/profile', {
@@ -227,23 +227,23 @@ export default function UserProfile() {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
             <div>
               <label style={s.label}>Display Name</label>
-              <input type="text" value={editForm.display_name} onChange={e => setEditForm({...editForm, display_name: e.target.value})} style={s.input} />
+              <input type="text" value={editForm.display_name} onChange={(e: any) => setEditForm({...editForm, display_name: e.target?.value || ''})} style={s.input} />
             </div>
             <div>
               <label style={s.label}>Photo URL</label>
-              <input type="url" value={editForm.photo_url} onChange={e => setEditForm({...editForm, photo_url: e.target.value})} style={s.input} placeholder="https://..." />
+              <input type="url" value={editForm.photo_url} onChange={(e: any) => setEditForm({...editForm, photo_url: e.target?.value || ''})} style={s.input} placeholder="https://..." />
             </div>
             <div style={{ gridColumn: '1 / -1' }}>
               <label style={s.label}>Bio</label>
-              <textarea value={editForm.bio} onChange={e => setEditForm({...editForm, bio: e.target.value})} style={{...s.input, height: '80px', resize: 'vertical'}} placeholder="Tell us about yourself..."></textarea>
+              <textarea value={editForm.bio} onChange={(e: any) => setEditForm({...editForm, bio: e.target?.value || ''})} style={{...s.input, height: '80px', resize: 'vertical'}} placeholder="Tell us about yourself..."></textarea>
             </div>
             <div>
               <label style={s.label}>X (Twitter) URL</label>
-              <input type="url" value={editForm.twitter} onChange={e => setEditForm({...editForm, twitter: e.target.value})} style={s.input} placeholder="https://x.com/..." />
+              <input type="url" value={editForm.twitter} onChange={(e: any) => setEditForm({...editForm, twitter: e.target?.value || ''})} style={s.input} placeholder="https://x.com/..." />
             </div>
             <div>
               <label style={s.label}>LinkedIn URL</label>
-              <input type="url" value={editForm.linkedin} onChange={e => setEditForm({...editForm, linkedin: e.target.value})} style={s.input} placeholder="https://linkedin.com/in/..." />
+              <input type="url" value={editForm.linkedin} onChange={(e: any) => setEditForm({...editForm, linkedin: e.target?.value || ''})} style={s.input} placeholder="https://linkedin.com/in/..." />
             </div>
           </div>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', marginTop: '8px' }}>
@@ -395,7 +395,7 @@ export default function UserProfile() {
                   <div>
                     <div style={{ fontFamily: s.mono, fontSize: '10px', color: s.muted, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '12px', borderBottom: '0.5px solid rgba(255,255,255,0.05)', paddingBottom: '8px' }}>What you get</div>
                     <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: '8px' }}>
-                      {ev.benefits.map((benefit, bIdx) => (
+                      {ev.benefits.map((benefit: any, bIdx: number) => (
                         <li key={bIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '13px', color: 'rgba(240,240,236,0.8)', lineHeight: 1.5 }}>
                           <span style={{ color: s.teal, marginTop: '2px' }}>✓</span> {benefit}
                         </li>

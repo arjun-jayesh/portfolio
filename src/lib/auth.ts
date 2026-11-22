@@ -60,6 +60,14 @@ export async function hmacSignHex(secret: string, message: string): Promise<stri
     .join('');
 }
 
+export async function sha1Hex(message: string): Promise<string> {
+  const encoder = new TextEncoder();
+  const hash = await crypto.subtle.digest('SHA-1', encoder.encode(message));
+  return Array.from(new Uint8Array(hash))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
 export function timingSafeEqualHex(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let diff = 0;

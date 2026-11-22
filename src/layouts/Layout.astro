@@ -168,7 +168,7 @@ if (pathSegments.length > 0) {
     <meta name="twitter:image" content={image} />
 
     {/* Structured Data */}
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />
       <Analytics />
   </head>
   <body class="bg-[#050505] text-[#F4F3EF] selection:bg-[#D9261C] selection:text-white">
