@@ -2,6 +2,7 @@ import { defineMiddleware } from "astro:middleware";
 import { verifyAdminSessionToken } from "./lib/auth";
 import { supabase } from "./lib/supabase";
 import { getEnv } from "./lib/env";
+import { isAllowedOrigin } from "./lib/csrf";
 
 // ─── Distributed / In-Memory Rate Limiter with Sliding Window ───
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
@@ -158,27 +159,15 @@ export const onRequest = defineMiddleware(async ({ request, cookies, url }, next
 
     // ─── Anti-CSRF Origin Validation for State-Changing Requests ───
     if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
-        const origin = request.headers.get("origin");
-        const referer = request.headers.get("referer");
-        const secFetchSite = request.headers.get("sec-fetch-site");
+        const origin = request.headers.get("origin") || request.headers.get("referer");
 
         // Allow webhook without origin checks
-        if (pathname !== "/api/payments/webhook" && origin) {
-            try {
-                const originHost = new URL(origin).host.toLowerCase();
-                const expectedHost = url.host.toLowerCase();
-                const allowedSiteHost = getEnv("SITE") ? new URL(getEnv("SITE")).host.toLowerCase() : "";
-                const isLocalHost = (h: string) => h === "localhost" || h.startsWith("localhost:") || h === "127.0.0.1" || h.startsWith("127.0.0.1:");
-                const bothLocal = isLocalHost(originHost) && isLocalHost(expectedHost);
-
-                if (!bothLocal && originHost !== expectedHost && originHost !== allowedSiteHost && !originHost.endsWith(".vercel.app")) {
-                    return new Response(JSON.stringify({ error: "Cross-site request forgery protection triggered." }), {
-                        status: 403,
-                        headers: { "Content-Type": "application/json" },
-                    });
-                }
-            } catch {
-                // Ignore malformed origin
+        if (pathname !== "/api/payments/webhook") {
+            if (!isAllowedOrigin(origin, request, url)) {
+                return new Response(JSON.stringify({ error: "Cross-site request forgery protection triggered." }), {
+                    status: 403,
+                    headers: { "Content-Type": "application/json" },
+                });
             }
         }
     }

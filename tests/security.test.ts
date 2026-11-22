@@ -17,6 +17,7 @@ import {
   PaymentOrderSchema,
   CANONICAL_SERVICES,
 } from '../src/lib/schemas';
+import { isAllowedOrigin } from '../src/lib/csrf';
 
 describe('Security & Cryptographic Primitives', () => {
   it('hmacSignHex produces deterministic SHA-256 signatures', async () => {
@@ -177,5 +178,38 @@ describe('Schema Validations & Price Anti-Tampering', () => {
     expect(PaymentOrderSchema.safeParse(validOrder).success).toBe(true);
     expect(CANONICAL_SERVICES['Portfolio Basic']).toBe(7000);
     expect(CANONICAL_SERVICES['Industry E-Com + Flutter Combo']).toBe(91000);
+  });
+});
+
+describe('Anti-CSRF Origin Validation (isAllowedOrigin)', () => {
+  const dummyRequest = (headers: Record<string, string> = {}) =>
+    new Request('https://kinbosoft.com/admin', {
+      method: 'POST',
+      headers: new Headers(headers),
+    });
+  const dummyUrl = new URL('https://kinbosoft.com/admin');
+
+  it('allows local development origins (localhost, 127.0.0.1) without blocking', () => {
+    const req = dummyRequest({ host: 'localhost:4321' });
+    expect(isAllowedOrigin('http://localhost:4321', req, dummyUrl)).toBe(true);
+    expect(isAllowedOrigin('http://127.0.0.1:4321', req, dummyUrl)).toBe(true);
+  });
+
+  it('allows Sec-Fetch-Site: same-origin', () => {
+    const req = dummyRequest({ 'sec-fetch-site': 'same-origin' });
+    expect(isAllowedOrigin('https://kinbosoft.com', req, dummyUrl)).toBe(true);
+  });
+
+  it('allows production domains and vercel previews', () => {
+    const req = dummyRequest({ host: 'kinbosoft.com' });
+    expect(isAllowedOrigin('https://kinbosoft.com', req, dummyUrl)).toBe(true);
+    expect(isAllowedOrigin('https://www.kinbosoft.com', req, dummyUrl)).toBe(true);
+    expect(isAllowedOrigin('https://preview-deploy.vercel.app', req, dummyUrl)).toBe(true);
+  });
+
+  it('blocks untrusted third-party origins (CSRF attack)', () => {
+    const req = dummyRequest({ host: 'kinbosoft.com' });
+    expect(isAllowedOrigin('https://malicious-attacker.com', req, dummyUrl)).toBe(false);
+    expect(isAllowedOrigin('http://phishing-site.xyz', req, dummyUrl)).toBe(false);
   });
 });
