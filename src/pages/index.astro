@@ -1,5 +1,6 @@
 ---
 import { supabase } from '../lib/supabase';
+import JsonLd from '../components/JsonLd.astro';
 import Analytics from '@vercel/analytics/astro';
 
 let whatsappNumber = "919846547132";
@@ -60,26 +61,15 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   </noscript>
 
-  <!-- Structured Data: Organization, WebSite, Service, and FAQPage -->
-  <script is:inline type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://kinbosoft.com/#organization",
-        "name": "kinbo",
-        "url": "https://kinbosoft.com/",
-        "description": "Custom software engineering company building apps, websites, ERPs, AI systems, and custom software with direct-to-engineer communication from day one.",
-        "areaServed": "Worldwide"
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://kinbosoft.com/#website",
-        "url": "https://kinbosoft.com/",
-        "name": "kinbo",
-        "publisher": { "@id": "https://kinbosoft.com/#organization" }
-      },
+  <!-- Unified Structured Data: Organization, ProfessionalService, WebSite, Service, and FAQPage -->
+  <JsonLd
+    title="Kinbo Technologies | India's Most Direct Software Company"
+    description="Custom software engineering company building apps, websites, ERPs, AI systems, and custom software with direct-to-engineer communication from day one."
+    canonicalUrl="https://kinbosoft.com/"
+    schemaType="WebPage"
+    telephone={whatsappNumber ? `+${whatsappNumber}` : "+91 90748 11984"}
+    email="contact@kinbosoft.com"
+    customEntities={[
       {
         "@type": "Service",
         "@id": "https://kinbosoft.com/#services",
@@ -124,7 +114,7 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
             "name": "What does lifelong support* actually cover?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Lifelong support covers free critical bug fixes on our delivered scope, ongoing architectural consultations, and optional transparent AMC tiers for new features or server operations - with zero vendor lock-in."
+              "text": "Lifelong support covers free critical bug fixes on our delivered scope, ongoing architectural consultations, and optional transparent AMC tiers for new features or server operations with zero vendor lock-in."
             }
           },
           {
@@ -145,9 +135,8 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
           }
         ]
       }
-    ]
-  }
-  </script>
+    ]}
+  />
 
   <style is:global>
     /* =========================================================================

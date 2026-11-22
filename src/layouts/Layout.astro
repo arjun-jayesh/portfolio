@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import DirectEngineerModal from "../components/DirectEngineerModal";
+import JsonLd from "../components/JsonLd.astro";
 import { supabase, supabaseAdmin } from "../lib/supabase";
 import Analytics from "@vercel/analytics/astro";
 
@@ -50,69 +51,6 @@ const siteUrl = "https://kinbosoft.com";
 const canonicalUrl = canonical || new URL(Astro.url.pathname, siteUrl).href;
 
 const pathSegments = Astro.url.pathname.split("/").filter(Boolean);
-const breadcrumbItems = [
-  {
-    "@type": "ListItem",
-    "position": 1,
-    "name": "Home",
-    "item": siteUrl
-  },
-  ...pathSegments.map((segment, index) => ({
-    "@type": "ListItem",
-    "position": index + 2,
-    "name": segment.charAt(0).toUpperCase() + segment.slice(1).replace(/-/g, " "),
-    "item": `${siteUrl}/${pathSegments.slice(0, index + 1).join("/")}`
-  }))
-];
-
-const jsonLdGraph: Record<string, any> = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
-      "name": "KINBO TECHNOLOGIES PRIVATE LIMITED",
-      "alternateName": ["KINBO", "Kinbo Technologies"],
-      "url": siteUrl,
-      "logo": `${siteUrl}/favicon.png`,
-      "image": `${siteUrl}/favicon.png`,
-      "founder": {
-        "@type": "Person",
-        "name": "Arjun Jayesh",
-        "jobTitle": "Founder & Systems Architect",
-        "url": `${siteUrl}/founder`
-      },
-      "contactPoint": [
-        {
-          "@type": "ContactPoint",
-          "telephone": `+${waCleanNumber}`,
-          "contactType": "engineering support",
-          "availableLanguage": ["English", "Hindi", "Malayalam"]
-        }
-      ],
-      "sameAs": [
-        "https://www.linkedin.com/company/kinbosoft",
-        "https://github.com/arjun-jayesh"
-      ]
-    },
-    {
-      "@type": schemaType,
-      "@id": `${canonicalUrl}#webpage`,
-      "url": canonicalUrl,
-      "name": title,
-      "description": description,
-      "isPartOf": { "@id": `${siteUrl}/#organization` }
-    }
-  ]
-};
-
-if (pathSegments.length > 0) {
-  jsonLdGraph["@graph"].push({
-    "@type": "BreadcrumbList",
-    "@id": `${canonicalUrl}#breadcrumb`,
-    "itemListElement": breadcrumbItems
-  });
-}
 ---
 
 <!doctype html>
@@ -167,8 +105,16 @@ if (pathSegments.length > 0) {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
 
-    {/* Structured Data */}
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />
+    {/* Unified Structured Data */}
+    <JsonLd
+      title={title}
+      description={description}
+      canonicalUrl={canonicalUrl}
+      schemaType={schemaType}
+      telephone={waCleanNumber ? `+${waCleanNumber}` : "+91 90748 11984"}
+      email="contact@kinbosoft.com"
+      pathSegments={pathSegments}
+    />
       <Analytics />
   </head>
   <body class="bg-[#050505] text-[#F4F3EF] selection:bg-[#D9261C] selection:text-white">

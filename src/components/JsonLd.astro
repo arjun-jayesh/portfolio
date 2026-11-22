@@ -1,20 +1,38 @@
 ---
 /**
- * JsonLd.astro - Reusable JSON-LD structured data injector
- * 
- * Usage:
- *   <JsonLd schema={{
- *     "@context": "https://schema.org",
- *     "@type": "Organization",
- *     "name": "KINBO TECHNOLOGIES"
- *   }} />
+ * JsonLd.astro - Unified JSON-LD structured data injector
+ * Standardized across all public routes for KINBO TECHNOLOGIES PRIVATE LIMITED.
  */
+import { buildJsonLdGraph, type BaseSchemaOptions } from "../lib/jsonld";
 
-interface Props {
-  schema: Record<string, any> | Record<string, any>[];
+interface Props extends BaseSchemaOptions {
+  schema?: Record<string, any> | Record<string, any>[];
 }
 
-const { schema } = Astro.props;
+const {
+  schema,
+  title,
+  description,
+  canonicalUrl,
+  schemaType,
+  customEntities,
+  pathSegments,
+  telephone,
+  email,
+} = Astro.props;
+
+const finalSchema =
+  schema ||
+  buildJsonLdGraph({
+    title,
+    description,
+    canonicalUrl: canonicalUrl || Astro.url.href,
+    schemaType,
+    customEntities,
+    pathSegments: pathSegments || Astro.url.pathname.split("/").filter(Boolean),
+    telephone,
+    email,
+  });
 ---
 
-<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(finalSchema)} />
