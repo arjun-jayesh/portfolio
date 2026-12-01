@@ -1,0 +1,232 @@
+---
+export const prerender = false;
+import Layout from "../layouts/Layout.astro";
+import "../styles/internships.css";
+
+const TEXT_FIELDS = [
+  { id: "fullName", label: "Full Name", type: "text", auto: "name", placeholder: "Enter your full name" },
+  { id: "email", label: "Email Address", type: "email", auto: "email", placeholder: "Enter your college or personal email" },
+  { id: "phone", label: "Phone / WhatsApp Number", type: "tel", auto: "tel", placeholder: "10-digit mobile or WhatsApp number" },
+  { id: "college", label: "College / University Name", type: "text", auto: "organization", placeholder: "Enter your college or university name" },
+  { id: "degree", label: "Degree, Branch & Current Year", type: "text", auto: "off", placeholder: "Degree, branch, and current year" }
+] as const;
+
+const TRACKS = [
+  {
+    id: "Software & Edge-AI Systems Intern",
+    title: "Software & Edge-AI Systems Intern",
+    image: "/images/internships/software-edge-ai.jpg",
+    alt: "Minimalist software and edge-AI engineering desk with laptop and benchmark charts",
+    branches: "B.E./B.Tech (CSE, IT, ECE, AI/ML), MCA, BCA, M.Sc (CS)",
+    scope:
+      "Build full-stack web modules and Python/TypeScript/Flutter utilities. Run system benchmarks and author clean technical documentation.",
+    deliverable: "Tested code module, benchmark report, and technical README."
+  },
+  {
+    id: "Applied Research & Intellectual Property (IP) Intern",
+    title: "Applied Research & Intellectual Property (IP) Intern",
+    image: "/images/internships/applied-research-ip.jpg",
+    alt: "Applied research and patent drafting desk with technical schematics and notebooks",
+    branches: "B.E./B.Tech (All Branches), M.Tech, B.Sc/M.Sc, Law/IP",
+    scope:
+      "Conduct prior-art patent searches and structured literature synthesis. Assist in methodology design and formal technical drafting.",
+    deliverable: "Prior-art search matrix and structured technical draft."
+  },
+  {
+    id: "Operations & Systems Analysis Intern",
+    title: "Operations & Systems Analysis Intern",
+    image: "/images/internships/operations-systems.jpg",
+    alt: "Operations and systems analysis workstation displaying workflow diagrams and models",
+    branches: "B.E./B.Tech, BBA/MBA, B.Com/M.Com, Economics",
+    scope:
+      "Map operational workflows and maintain regulatory compliance checklists. Model e-commerce data pipelines and unit-economics sheets.",
+    deliverable: "Workflow diagram, compliance checklist, and unit-economics model."
+  }
+];
+---
+
+<Layout
+  title="Student Internships — Kinbo Technologies"
+  description="Merit-based, online, unpaid (₹0 stipend, ₹0 student fee) student internships at Kinbo Technologies across Software & Edge-AI, Applied Research & IP, and Operations & Systems Analysis."
+  schemaType="WebPage"
+>
+  <div class="internships-page">
+    <div class="internships-container">
+      <!-- SECTION A: Split Header + Staggered 2x2 Bento Grid -->
+      <header class="section-block hero-split hero-split-bg">
+        <img
+          src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=80"
+          alt=""
+          aria-hidden="true"
+          class="hero-bg-img"
+          loading="eager"
+          decoding="async"
+        />
+        <div class="hero-bg-scrim" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">ENGINEERING &amp; RESEARCH INTERNSHIPS // MERIT-BASED</p>
+          <h1 class="page-title">Student Internships — Kinbo Technologies</h1>
+          <p class="compliance-lead">
+            Online | Unpaid (₹0 Stipend) | Strictly ₹0 Fee to Students. Merit-based, project-driven internships across software engineering, applied research, and systems analysis.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#apply-section" class="hero-btn-primary">Apply Now</a>
+            <a href="#tracks-section" class="hero-btn-secondary">Explore Tracks &darr;</a>
+          </div>
+          <div class="summary-strip" role="list" aria-label="Internship terms summary">
+            <span role="listitem"><strong>Mode:</strong> Online (Remote)</span>
+            <span class="sep" aria-hidden="true">|</span>
+            <span role="listitem"><strong>Type:</strong> Unpaid (Academic Credit &amp; Project Experience)</span>
+            <span class="sep" aria-hidden="true">|</span>
+            <span role="listitem"><strong>Student Fee:</strong> ₹0 (Strictly Free)</span>
+            <span class="sep" aria-hidden="true">|</span>
+            <span role="listitem"><strong>Duration:</strong> 2 Months</span>
+          </div>
+        </div>
+
+        <div class="bento-grid" aria-label="Internship program highlights">
+          <div class="bento-col">
+            <div class="bento-card bento-dark">
+              <span class="bento-kicker">MODE</span>
+              <strong class="bento-value">Online (Remote)</strong>
+              <p class="bento-desc">Collaborate directly with Kinbo engineers from your campus or home.</p>
+            </div>
+            <div class="bento-card bento-light">
+              <span class="bento-kicker">STUDENT FEE</span>
+              <strong class="bento-value">₹0 (Free)</strong>
+              <p class="bento-desc">Strictly free at application, selection, and completion.</p>
+            </div>
+          </div>
+          <div class="bento-col bento-col-offset">
+            <div class="bento-card bento-light">
+              <span class="bento-kicker">TYPE</span>
+              <strong class="bento-value">Unpaid</strong>
+              <p class="bento-desc">₹0 stipend; focused on academic credit and real project experience.</p>
+            </div>
+            <div class="bento-card bento-dark">
+              <span class="bento-kicker">DURATION</span>
+              <strong class="bento-value">2 Months</strong>
+              <p class="bento-desc">Structured weekly deliverables, code reviews, and completion certificate.</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECTION B: Open Internship Tracks (3-Column Editorial Cards with Images) -->
+      <section id="tracks-section" class="section-block" aria-labelledby="tracks-heading">
+        <div class="section-head section-head-center">
+          <h2 id="tracks-heading" class="section-title">Open Internship Tracks</h2>
+          <p class="section-hint">Select a track card to pre-fill your application below.</p>
+        </div>
+
+        <div class="tracks-grid">
+          {TRACKS.map((track, idx) => (
+            <button
+              type="button"
+              class={`track-card ${idx === 1 ? "track-card-stagger" : ""}`}
+              data-track={track.id}
+              aria-pressed="false"
+            >
+              <div class="track-media">
+                <img src={track.image} alt={track.alt} loading="lazy" decoding="async" />
+                <div class="track-media-fade" aria-hidden="true"></div>
+              </div>
+              <div class="track-body">
+                <h3 class="track-title">{track.title}</h3>
+                <p class="track-meta"><span class="meta-label">Eligible Branches:</span> {track.branches}</p>
+                <p class="track-scope">{track.scope}</p>
+                <p class="track-deliverable"><span class="meta-label">Expected Deliverable:</span> {track.deliverable}</p>
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <!-- SECTION C: Student Application Form -->
+      <section id="apply-section" class="section-block" aria-labelledby="apply-heading">
+        <div class="section-head">
+          <h2 id="apply-heading" class="section-title">Student Application Form</h2>
+          <p class="section-hint">All fields marked * are required. Strictly ₹0 fee at all stages.</p>
+        </div>
+
+        <form id="internship-form" class="app-form" novalidate>
+          <div class="form-grid">
+            {TEXT_FIELDS.map((f) => (
+              <div class="field">
+                <label for={f.id}>{f.label} <span aria-hidden="true">*</span></label>
+                <input id={f.id} name={f.id} type={f.type} required autocomplete={f.auto} placeholder={f.placeholder} />
+                <span class="field-error" data-error-for={f.id}></span>
+              </div>
+            ))}
+
+            <div class="field">
+              <label for="track">Preferred Internship Track <span aria-hidden="true">*</span></label>
+              <select id="track" name="track" required>
+                <option value="">Select an internship track</option>
+                {TRACKS.map((t) => (
+                  <option value={t.id}>{t.title}</option>
+                ))}
+              </select>
+              <span class="field-error" data-error-for="track"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="portfolioUrl">Portfolio / GitHub / LinkedIn / Resume Link (Optional)</label>
+            <input id="portfolioUrl" name="portfolioUrl" type="url" placeholder="https://github.com/... or LinkedIn / Drive URL" />
+            <span class="field-error" data-error-for="portfolioUrl"></span>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="note">Brief Note on What You Want to Build or Research <span aria-hidden="true">*</span></label>
+              <span id="note-counter" class="char-counter" aria-live="polite">0 / 300</span>
+            </div>
+            <textarea id="note" name="note" rows="3" maxlength="300" required placeholder="Describe your practical interest or project goal in up to 300 characters."></textarea>
+            <span class="field-error" data-error-for="note"></span>
+          </div>
+
+          <div class="field checkbox-field">
+            <label class="checkbox-label" for="consent">
+              <input id="consent" name="consent" type="checkbox" required />
+              <span>I understand this is an online, unpaid, merit-based internship with ₹0 fee charged to students.</span>
+            </label>
+            <span class="field-error" data-error-for="consent"></span>
+          </div>
+
+          <div id="form-status" class="form-status" hidden role="status" aria-live="polite">
+            <span>Submission failed. Please check your connection and try again.</span>
+            <button id="retry-submit-btn" type="button" class="retry-btn">Retry</button>
+          </div>
+
+          <div class="form-actions">
+            <button id="submit-btn" type="submit" class="submit-btn">Submit Application</button>
+          </div>
+        </form>
+
+        <div id="confirmation-panel" class="confirmation-panel" hidden>
+          <h3>Application Received</h3>
+          <p id="confirmation-summary"></p>
+          <button id="reset-form-btn" type="button" class="reset-btn">Submit Another Application</button>
+        </div>
+      </section>
+
+      <!-- SECTION D: Minimal Footer -->
+      <footer class="section-block compliance-footer" aria-label="Organization and internship compliance details">
+        <div class="footer-meta">
+          <p><strong>Organization Name:</strong> Kinbo Technologies</p>
+          <p><strong>Udyam MSME Registration No.:</strong> UDYAM-KL-13-0125829</p>
+          <p><strong>Official Contact Email:</strong> <a href="mailto:arjun@kinbosoft.com">arjun@kinbosoft.com</a></p>
+        </div>
+        <p class="zero-fee-notice">
+          Kinbo Technologies does not charge any fee at any stage of internship application, selection, or completion.
+        </p>
+      </footer>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { initInternshipsPage } from "../scripts/internships.js";
+  initInternshipsPage();
+</script>

@@ -1,0 +1,121 @@
+---
+export const prerender = false;
+import Layout from "../../layouts/Layout.astro";
+import { works } from "../../data/works";
+import { getWorkBrief, getWorkImage, getWorkSlug } from "../../data/workMedia";
+
+const { slug } = Astro.params;
+const index = works.findIndex((w) => getWorkSlug(w) === slug);
+
+if (index === -1) {
+  return Astro.redirect("/works");
+}
+
+const item = works[index];
+const prevItem = index > 0 ? works[index - 1] : null;
+const nextItem = index < works.length - 1 ? works[index + 1] : null;
+const brief = getWorkBrief(item);
+const image = getWorkImage(item);
+---
+
+<Layout
+  title={`${item.title} — Works | Kinbo Technologies`}
+  description={item.description}
+  schemaType="WebPage"
+>
+  <article class="min-h-screen bg-[#050505] text-[#F4F3EF] pt-28 pb-20 px-5 sm:px-8">
+    <div class="max-w-4xl mx-auto">
+      {/* Breadcrumb */}
+      <nav class="font-mono text-[11px] uppercase tracking-widest text-[rgba(244,243,239,0.6)] mb-6 flex flex-wrap items-center gap-2" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">HOME</a>
+        <span class="text-[rgba(244,243,239,0.25)]">/</span>
+        <a href="/works" class="hover:text-white transition-colors">WORKS</a>
+        <span class="text-[rgba(244,243,239,0.25)]">/</span>
+        <span class="text-[#FF5A52]">INDEX.{String(item.id).padStart(3, "0")}</span>
+      </nav>
+
+      {/* Header */}
+      <header class="mb-8 pb-8 border-b border-[rgba(244,243,239,0.14)]">
+        <div class="font-mono text-xs uppercase tracking-wider text-[#FF5A52] mb-3">
+          {item.category}
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-semibold tracking-[-0.035em] text-white leading-[1.08] mb-5">
+          {item.title}
+        </h1>
+        <p class="text-base sm:text-lg text-[rgba(244,243,239,0.8)] leading-relaxed max-w-3xl">
+          {brief.overview}
+        </p>
+      </header>
+
+      {/* Topic-Matched Project Image */}
+      <div class="mb-10 overflow-hidden rounded-[8px] border border-[rgba(244,243,239,0.16)] bg-[#111111]">
+        <img
+          src={image}
+          alt={item.title}
+          class="w-full aspect-video object-cover"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+
+      {/* Engineering Brief */}
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <section class="md:col-span-2 bg-[#111111] border border-[rgba(244,243,239,0.14)] rounded-[8px] p-6">
+          <h2 class="font-mono text-xs uppercase tracking-widest text-[#FF5A52] mb-4">
+            What Was Done // Engineering Brief
+          </h2>
+          <ul class="space-y-3 text-sm text-[rgba(244,243,239,0.82)] leading-relaxed">
+            {brief.architectureNotes.map((note) => (
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#D9261C] font-mono mt-0.5">—</span>
+                <span>{note}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <aside class="bg-[#111111] border border-[rgba(244,243,239,0.14)] rounded-[8px] p-6 flex flex-col justify-between gap-6">
+          <div>
+            <h2 class="font-mono text-xs uppercase tracking-widest text-[#FF5A52] mb-3">
+              Stack &amp; Modules
+            </h2>
+            <div class="flex flex-wrap gap-1.5">
+              {brief.stackList.map((tech) => (
+                <span class="px-2.5 py-1 rounded-[4px] bg-[#181818] border border-[rgba(244,243,239,0.14)] font-mono text-[11px] text-[#F4F3EF]">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            data-open-modal="engineer"
+            class="w-full bg-[#D9261C] hover:bg-[#B81D14] text-white text-xs font-medium px-4 py-2.5 rounded-[4px] transition-colors cursor-pointer"
+          >
+            Discuss Similar Architecture &rarr;
+          </button>
+        </aside>
+      </div>
+
+      {/* Prev / Next Navigation */}
+      <footer class="pt-6 border-t border-[rgba(244,243,239,0.14)] flex flex-wrap items-center justify-between gap-4 text-sm">
+        <a href="/works" class="font-mono text-xs uppercase tracking-wider text-[rgba(244,243,239,0.75)] hover:text-white transition-colors">
+          &larr; All Selected Works
+        </a>
+        <div class="flex items-center gap-4">
+          {prevItem && (
+            <a href={`/works/${getWorkSlug(prevItem)}`} class="font-mono text-xs text-[rgba(244,243,239,0.7)] hover:text-white transition-colors">
+              &larr; Prev
+            </a>
+          )}
+          {nextItem && (
+            <a href={`/works/${getWorkSlug(nextItem)}`} class="font-mono text-xs text-[#FF5A52] hover:text-white transition-colors">
+              Next &rarr;
+            </a>
+          )}
+        </div>
+      </footer>
+    </div>
+  </article>
+</Layout>

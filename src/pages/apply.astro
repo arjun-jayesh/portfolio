@@ -17,6 +17,34 @@ import EmployeeApplicationForm from "../components/forms/EmployeeApplicationForm
       <span class="text-white">CAREERS</span>
     </div>
 
+    {/* Hero Header with High-Contrast Fade */}
+    <header class="relative overflow-hidden rounded-[8px] border border-[rgba(244,243,239,0.14)] min-h-[260px] sm:min-h-[310px] flex items-end p-8 sm:p-12 mb-10 bg-[#050505]">
+      <img
+        src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1400&q=80"
+        alt=""
+        aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover opacity-65"
+        loading="eager"
+        decoding="async"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute inset-0"
+        style="background: linear-gradient(105deg, rgba(5,5,5,0.90) 28%, rgba(5,5,5,0.68) 65%, rgba(5,5,5,0.38) 100%);"
+      ></div>
+      <div class="relative z-10">
+        <div class="font-mono text-xs text-[#FF5A52] uppercase tracking-wider mb-2">
+          ENGINEERING FELLOWSHIP &amp; ROLES
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-semibold tracking-[-0.035em] text-white leading-[1.08]">
+          Careers at Kinbo Technologies
+        </h1>
+        <p class="text-sm sm:text-base text-[rgba(244,243,239,0.8)] mt-3 max-w-2xl leading-relaxed">
+          Apply directly for systems software engineering, applied research, and full-stack product roles.
+        </p>
+      </div>
+    </header>
+
     <EmployeeApplicationForm client:load />
   </div>
 </Layout>

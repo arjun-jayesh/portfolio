@@ -1,156 +1,314 @@
 ---
 export const prerender = false;
 import Layout from "../../layouts/Layout.astro";
-import { supabase } from "../../lib/supabase";
-import { getEntry } from "astro:content";
-import { marked } from "marked";
+import StickyActionBar from "../../components/blog/StickyActionBar";
+import TableOfContents from "../../components/blog/TableOfContents";
+import SocialShareBar from "../../components/blog/SocialShareBar";
+import CommentsSection from "../../components/blog/CommentsSection";
+import RecommendedGrid from "../../components/blog/RecommendedGrid";
+import BlogSidebar from "../../components/blog/BlogSidebar";
+import {
+  getApprovedComments,
+  getCategories,
+  getPostBySlug,
+  getPublishedPosts,
+} from "../../lib/blog/queries";
+import { renderArticleMarkdown } from "../../lib/blog/markdown";
 
 const { slug } = Astro.params;
+if (!slug) return Astro.redirect("/404");
 
-let post: {
-  title: string;
-  excerpt: string;
-  category: string;
-  date: string;
-  rawDate: string;
-  body: string;
-} | null = null;
+const post = await getPostBySlug(slug);
+if (!post) return Astro.redirect("/404");
 
-// 1. Try Supabase
-if (supabase && slug) {
-  try {
-    const { data, error } = await supabase
-      .from("posts")
-      .select("*")
-      .eq("slug", slug)
-      .maybeSingle();
+const [{ html, toc, readTime }, allPosts, comments] = await Promise.all([
+  renderArticleMarkdown(post.body),
+  getPublishedPosts(),
+  getApprovedComments(slug),
+]);
 
-    if (!error && data) {
-      post = {
-        title: data.title,
-        excerpt: data.excerpt,
-        category: data.category || "Software",
-        date: new Date(data.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }),
-        rawDate: new Date(data.date).toISOString(),
-        body: data.body || ""
-      };
-    }
-  } catch (e) {
-    console.error("Supabase post lookup error:", e);
-  }
-}
+const { tree } = await getCategories(allPosts);
 
-// 2. Fallback to MDX
-if (!post && slug) {
-  try {
-    const mdxEntry = await getEntry("blog", slug);
-    if (mdxEntry) {
-      post = {
-        title: mdxEntry.data.title,
-        excerpt: mdxEntry.data.excerpt,
-        category: mdxEntry.data.category,
-        date: mdxEntry.data.date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }),
-        rawDate: mdxEntry.data.date.toISOString(),
-        body: mdxEntry.body
-      };
-    }
-  } catch (e) {
-    console.error("MDX post lookup error:", e);
-  }
-}
+const trendingPosts = [...allPosts]
+  .filter((p) => p.slug !== slug)
+  .sort((a, b) => (b.views || 0) - (a.views || 0))
+  .slice(0, 4);
 
-if (!post) {
-  return Astro.redirect("/404");
-}
+const inlineRelated =
+  allPosts.find((p) => post.related_slugs.includes(p.slug)) ||
+  allPosts.find((p) => p.slug !== slug && p.category === post.category) ||
+  allPosts.find((p) => p.slug !== slug);
 
-const wordCount = post.body.split(/\s+/).length;
-const readTime = Math.max(1, Math.ceil(wordCount / 200));
-const contentHtml = await marked(post.body);
+const recommendedPosts = (
+  post.related_slugs.length > 0
+    ? allPosts.filter((p) => post.related_slugs.includes(p.slug))
+    : allPosts.filter((p) => p.slug !== slug && p.category === post.category)
+).concat(allPosts.filter((p) => p.slug !== slug && p.category !== post.category)).slice(0, 4);
+
+const seoTitle = post.meta_title || `${post.title} - KINBO Technical Journal`;
+const seoDescription = post.meta_description || post.excerpt;
+const seoImage = post.og_image || post.cover_image || "/favicon.png";
 ---
 
-<Layout
-  title={`${post.title} - KINBO Technical Journal`}
-  description={post.excerpt}
-  schemaType="WebSite"
->
-  {/* BlogPosting Schema */}
-  <script is:inline type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": post.title,
-    "description": post.excerpt,
-    "datePublished": post.rawDate,
-    "author": {
-      "@type": "Person",
-      "name": "Arjun Jayesh",
-      "url": "https://kinbosoft.com/founder"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "KINBO TECHNOLOGIES PRIVATE LIMITED",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://kinbosoft.com/favicon.png"
-      }
-    },
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": `https://kinbosoft.com/blog/${slug}`
-    }
-  })} />
-  <article class="max-w-4xl mx-auto px-5 sm:px-8 pt-32 pb-24">
-    {/* Breadcrumbs */}
-    <div class="font-mono text-[12px] uppercase tracking-wider text-[#FF5A52] mb-6 flex items-center gap-2">
-      <a href="/" class="hover:text-white transition-colors">HOME</a>
-      <span class="text-[rgba(244,243,239,0.3)]">/</span>
-      <a href="/blog" class="hover:text-white transition-colors">JOURNAL</a>
-      <span class="text-[rgba(244,243,239,0.3)]">/</span>
-      <span class="text-white">{post.category}</span>
-    </div>
+<Layout title={seoTitle} description={seoDescription} image={seoImage}>
+  {/* BlogPosting Structured Data */}
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: seoDescription,
+      image: seoImage,
+      datePublished: post.rawDate,
+      author: {
+        "@type": "Person",
+        name: post.author,
+        url: "https://kinbosoft.com/founder",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "KINBO TECHNOLOGIES PRIVATE LIMITED",
+      },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": `https://kinbosoft.com/blog/${slug}`,
+      },
+    })}
+  />
 
-    {/* Post Header */}
-    <header class="border-b border-[rgba(244,243,239,0.14)] pb-8 mb-10">
-      <div class="flex items-center gap-4 font-mono text-xs text-[rgba(244,243,239,0.6)] mb-3">
-        <span>{post.date}</span>
-        <span>·</span>
-        <span>{readTime} MIN READ</span>
-        <span>·</span>
-        <span class="text-[#FF5A52] uppercase">{post.category}</span>
+  <div class="min-h-screen bg-[#111111] text-[#F4F3EF] pt-24 pb-24">
+    {/* Full-Width Hero */}
+    <header class="border-b border-[#2B2B2B] bg-[#171717]">
+      {post.cover_image && (
+        <div class="relative h-[260px] sm:h-[380px] lg:h-[440px] w-full overflow-hidden border-b border-[#2B2B2B] bg-[#111111]">
+          <img
+            src={post.cover_image}
+            alt={post.title}
+            class="w-full h-full object-cover opacity-75"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#171717] via-[#171717]/40 to-transparent" />
+        </div>
+      )}
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        {/* Breadcrumbs */}
+        <nav aria-label="Breadcrumb" class="font-mono text-[11px] uppercase tracking-[1.2px] text-[#8A8985] mb-5 flex flex-wrap items-center gap-2">
+          <a href="/" class="hover:text-[#F4F3EF] transition-colors">HOME</a>
+          <span>/</span>
+          <a href="/blog" class="hover:text-[#F4F3EF] transition-colors">JOURNAL</a>
+          <span>/</span>
+          <a href={`/blog?category=${encodeURIComponent(post.category)}`} class="text-[#D9261C] hover:underline">
+            {post.category}
+          </a>
+          {post.subcategory && (
+            <>
+              <span>/</span>
+              <span class="text-[#F4F3EF]">{post.subcategory}</span>
+            </>
+          )}
+        </nav>
+
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-[-0.5px] text-[#F4F3EF] leading-[1.12] max-w-4xl mb-4">
+          {post.title}
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#F4F3EF]/80 max-w-3xl leading-relaxed mb-6">
+          {post.excerpt}
+        </p>
+
+        {/* Author & Meta Strip */}
+        <div class="pt-5 border-t border-[#2B2B2B] flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-[#111111] border border-[#2B2B2B] flex items-center justify-center font-mono text-xs text-[#D9261C] font-bold">
+              {post.author.slice(0, 2).toUpperCase()}
+            </div>
+            <div>
+              <div class="text-sm font-bold text-[#F4F3EF]">{post.author}</div>
+              <div class="font-mono text-[10px] uppercase tracking-[1.2px] text-[#8A8985] tabular-nums">
+                {post.date} · {readTime} MIN READ · {post.views} VIEWS
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="/blog"
+            class="px-4 py-2 bg-[#111111] border border-[#2B2B2B] hover:border-[#D9261C] font-mono text-[11px] uppercase tracking-[1.2px] text-[#F4F3EF] transition-colors"
+          >
+            ← ALL ARTICLES
+          </a>
+        </div>
       </div>
-
-      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-[#FFFFFF] leading-[1.15]">
-        {post.title}
-      </h1>
-
-      <p class="text-base sm:text-lg text-[rgba(244,243,239,0.78)] mt-4 leading-relaxed">
-        {post.excerpt}
-      </p>
     </header>
 
-    {/* Prose Content */}
-    <div
-      class="prose prose-invert max-w-none text-[rgba(244,243,239,0.88)] leading-relaxed space-y-5 text-sm sm:text-base"
-      set:html={contentHtml}
-    />
+    {/* 3-Column Reading Body */}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+      <div class="flex flex-col lg:flex-row gap-8 items-start">
+        {/* Left Sticky Action Bar */}
+        <StickyActionBar
+          client:load
+          slug={slug}
+          initialLikes={post.likes}
+          commentCount={comments.length}
+        />
 
-    {/* Footer Back link & Direct CTA */}
-    <div class="mt-16 pt-8 border-t border-[rgba(244,243,239,0.14)] flex flex-wrap items-center justify-between gap-4">
-      <a
-        href="/blog"
-        class="touch-target font-mono text-xs text-[rgba(244,243,239,0.75)] hover:text-white underline underline-offset-4"
-      >
-        ← Return to Journal Index
-      </a>
+        {/* Center Article Prose */}
+        <main class="flex-1 min-w-0 max-w-3xl">
+          <TableOfContents client:load items={toc} />
 
-      <button
-        type="button"
-        data-open-modal="engineer"
-        data-goal={`Discussion on article: ${post.title}`}
-        class="touch-target px-5 py-2.5 bg-[#D9261C] hover:bg-[#B81D14] text-white text-xs font-semibold rounded-[4px] transition-colors inline-flex items-center gap-1.5"
-      >
-        <span>Discuss Architecture with Author</span>
-        <span>→</span>
-      </button>
+          <article
+            class="kinbo-prose text-[#F4F3EF]/88 text-[17px] leading-[1.75] space-y-6"
+            set:html={html}
+          />
+
+          {/* Inline Related Post Card */}
+          {inlineRelated && (
+            <div class="my-10 border border-[#2B2B2B] bg-[#171717] p-4">
+              <div class="font-mono text-[10px] uppercase tracking-[1.2px] text-[#D9261C] mb-3">
+                RELATED ARTICLE
+              </div>
+              <a href={`/blog/${inlineRelated.slug}`} class="group flex flex-col sm:flex-row gap-4 items-start">
+                <div class="w-full sm:w-40 aspect-video bg-[#111111] border border-[#2B2B2B] shrink-0 overflow-hidden flex items-center justify-center">
+                  {inlineRelated.cover_image ? (
+                    <img src={inlineRelated.cover_image} alt={inlineRelated.title} loading="lazy" class="w-full h-full object-cover" />
+                  ) : (
+                    <span class="font-mono text-[10px] uppercase text-[#8A8985]">{inlineRelated.category}</span>
+                  )}
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-[#F4F3EF] group-hover:text-[#D9261C] transition-colors mb-1">
+                    {inlineRelated.title}
+                  </h3>
+                  <p class="text-xs text-[#8A8985] line-clamp-2 mb-2">{inlineRelated.excerpt}</p>
+                  <span class="font-mono text-[10px] uppercase tracking-[1.2px] text-[#8A8985] tabular-nums">
+                    {inlineRelated.date} · {inlineRelated.read_time} MIN READ
+                  </span>
+                </div>
+              </a>
+            </div>
+          )}
+
+          {/* Tags & Social Share Bar */}
+          <SocialShareBar
+            client:load
+            slug={slug}
+            title={post.title}
+            tags={post.tags}
+            initialLikes={post.likes}
+          />
+
+          {/* Threaded Comments */}
+          <CommentsSection client:load postSlug={slug} initialComments={comments} />
+        </main>
+
+        {/* Right Sidebar */}
+        <div class="w-full lg:w-80 shrink-0 lg:sticky lg:top-24">
+          <BlogSidebar
+            categories={tree}
+            activeCategory={post.category}
+            trendingPosts={trendingPosts}
+          />
+        </div>
+      </div>
+
+      {/* Bottom Recommended 4-Column Grid */}
+      <div class="mt-16">
+        <RecommendedGrid posts={recommendedPosts} title="RECOMMENDED FOR YOU" />
+      </div>
     </div>
-  </article>
+  </div>
+
+  {/* View Counter & Copy Code Hydration */}
+  <script is:inline define:vars={{ slug }}>
+    fetch('/api/blog/views', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ slug })
+    }).catch(() => {});
+
+    document.querySelectorAll('[data-copy-code]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const block = btn.closest('.kinbo-code-block');
+        const code = block?.querySelector('code')?.textContent || '';
+        navigator.clipboard?.writeText(code);
+        const orig = btn.textContent;
+        btn.textContent = 'COPIED';
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+      });
+    });
+  </script>
 </Layout>
+
+<style is:global>
+  .kinbo-prose h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #F4F3EF;
+    letter-spacing: -0.5px;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #2B2B2B;
+  }
+  .kinbo-prose h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #F4F3EF;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+  .kinbo-prose p {
+    margin-bottom: 1.25rem;
+  }
+  .kinbo-prose a {
+    color: #D9261C;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .kinbo-prose ul {
+    list-style-type: square;
+    padding-left: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .kinbo-prose ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .kinbo-prose blockquote {
+    border-left: 3px solid #D9261C;
+    background: #171717;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    color: #F4F3EF;
+    font-style: normal;
+  }
+  .kinbo-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.875rem;
+  }
+  .kinbo-prose th,
+  .kinbo-prose td {
+    border: 1px solid #2B2B2B;
+    padding: 0.625rem 0.875rem;
+    text-align: left;
+  }
+  .kinbo-prose th {
+    background: #171717;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .kinbo-prose :not(pre) > code {
+    background: #171717;
+    border: 1px solid #2B2B2B;
+    padding: 0.125rem 0.375rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    color: #F4F3EF;
+  }
+</style>

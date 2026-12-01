@@ -7,6 +7,7 @@ const PUBLIC_ROUTES = [
   '/products',
   '/products/queuezero',
   '/services',
+  '/internships',
   '/blog',
   '/team',
   '/ideas',

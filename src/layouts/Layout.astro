@@ -47,6 +47,10 @@ if (db) {
 const whatsappNumber = enterpriseAssets.whatsapp_number || "919074811984";
 const defaultWhatsAppMsg = enterpriseAssets.whatsapp_default_message || "Hello kinbo Engineer, I would like to discuss a software project.";
 const waCleanNumber = whatsappNumber.replace(/[^0-9]/g, "");
+const socialLinkedin = enterpriseAssets.social_linkedin || "/socials";
+const socialInstagram = enterpriseAssets.social_instagram || "/socials";
+const socialX = enterpriseAssets.social_x || "/socials";
+const socialGithub = enterpriseAssets.social_github || "/socials";
 const siteUrl = "https://kinbosoft.com";
 const canonicalUrl = canonical || new URL(Astro.url.pathname, siteUrl).href;
 
@@ -172,28 +176,27 @@ const pathSegments = Astro.url.pathname.split("/").filter(Boolean);
     {!hideHeaderFooter && (
     <header class="fixed top-3 left-0 right-0 z-40 px-3 sm:px-6 pointer-events-none">
       <nav
-        class="max-w-5xl mx-auto bg-[#111111]/95 backdrop-blur-md border border-[rgba(244,243,239,0.16)] rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-2xl pointer-events-auto"
+        class="max-w-6xl mx-auto bg-[#111111]/95 backdrop-blur-md border border-[rgba(244,243,239,0.16)] rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 shadow-2xl pointer-events-auto"
         aria-label="Main Navigation"
       >
         {/* Left: Kinbo Logo */}
-        <a href="/" class="kinbo-logo logo-hover-target touch-target" aria-label="kinbo home">
+        <a href="/" class="kinbo-logo logo-hover-target touch-target shrink-0" aria-label="kinbo home">
           <svg viewBox="0 0 170 46" role="img" aria-label="kinbo">
             <use href="#kinbo-logo-dark" />
           </svg>
         </a>
 
-        {/* Center Desktop Links */}
-        <div class="hidden md:flex items-center gap-6 text-sm text-[rgba(244,243,239,0.85)] font-medium">
-          <a href="/products" class="hover:text-white transition-colors touch-target">Products</a>
-          <a href="/#services" class="hover:text-white transition-colors touch-target">Services</a>
-          <a href="/works" class="hover:text-white transition-colors touch-target">Showcase</a>
-          <a href="/blog" class="hover:text-white transition-colors touch-target">Journal</a>
-          <a href="/#rates" class="hover:text-white transition-colors touch-target">Rates</a>
-          <a href="/founder" class="hover:text-white transition-colors touch-target">Founder</a>
-          <a href="/chat" class="hover:text-white transition-colors touch-target">Console</a>
+        {/* Center Swiss Desktop Links */}
+        <div class="hidden md:flex items-center gap-6 lg:gap-7 text-[13px] tracking-[0.02em] text-[rgba(244,243,239,0.82)] font-medium">
+          <a href="/works" class="hover:text-white transition-colors touch-target">Projects</a>
+          <a href="/blog" class="hover:text-white transition-colors touch-target">Blog</a>
+          <a href="/#rates" class="hover:text-white transition-colors touch-target">Pricing</a>
+          <a href="/about" class="hover:text-white transition-colors touch-target">About</a>
+          <a href="/internships" class="hover:text-white transition-colors touch-target">Internships</a>
+          <a href="/apply" class="hover:text-white transition-colors touch-target">Careers</a>
         </div>
 
-        {/* Right CTA */}
+        {/* Right CTA + Universal Menu Button */}
         <div class="flex items-center gap-2 sm:gap-3">
           <button
             type="button"
@@ -204,11 +207,11 @@ const pathSegments = Astro.url.pathname.split("/").filter(Boolean);
             <span class="font-mono text-xs">→</span>
           </button>
 
-          {/* Mobile Hamburger Trigger */}
+          {/* Universal Hamburger Trigger */}
           <button
             type="button"
             id="mobile-nav-toggle"
-            class="md:hidden touch-target p-2 text-[#F4F3EF] hover:text-white border border-[rgba(244,243,239,0.16)] rounded-full bg-[#181818]"
+            class="touch-target p-2 text-[#F4F3EF] hover:text-white border border-[rgba(244,243,239,0.16)] rounded-full bg-[#181818] cursor-pointer"
             aria-expanded="false"
             aria-controls="mobile-nav-drawer"
             aria-label="Toggle navigation menu"
@@ -221,27 +224,56 @@ const pathSegments = Astro.url.pathname.split("/").filter(Boolean);
         </div>
       </nav>
 
-      {/* Accessible Mobile Drawer */}
+      {/* Universal Navigation Drawer */}
       <div
         id="mobile-nav-drawer"
-        class="hidden md:hidden max-w-5xl mx-auto mt-2 bg-[#111111] border border-[rgba(244,243,239,0.16)] rounded-[12px] p-5 shadow-2xl pointer-events-auto"
+        class="hidden max-w-2xl mx-auto mt-2 max-h-[80vh] overflow-y-auto bg-[#111111]/98 backdrop-blur-md border border-[rgba(244,243,239,0.16)] rounded-[12px] p-4 sm:p-5 shadow-2xl pointer-events-auto"
       >
-        <div class="flex flex-col gap-3 font-medium text-sm text-[rgba(244,243,239,0.85)]">
-          <div class="px-3 py-1 border-b border-[rgba(244,243,239,0.1)] text-[10px] font-mono text-[#FF5A52] uppercase tracking-widest">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 font-medium text-sm text-[rgba(244,243,239,0.88)]">
+          <div class="sm:col-span-2 px-3 py-1.5 mb-1 border-b border-[rgba(244,243,239,0.1)] text-[10px] font-mono text-[#FF5A52] uppercase tracking-widest">
             NAVIGATION INDEX // DESTINATIONS
           </div>
-          <a href="/products" class="mobile-nav-link touch-target px-3 py-2 rounded hover:bg-[#181818]">01 // Products & Deployments</a>
-          <a href="/#services" class="mobile-nav-link touch-target px-3 py-2 rounded hover:bg-[#181818]">02 // Capabilities & Services</a>
-          <a href="/works" class="mobile-nav-link touch-target px-3 py-2 rounded hover:bg-[#181818]">03 // Showcase & Client Works</a>
-          <a href="/#rates" class="mobile-nav-link touch-target px-3 py-2 rounded hover:bg-[#181818]">04 // Transparent Rates & Estimator</a>
-          <a href="/blog" class="mobile-nav-link touch-target px-3 py-2 rounded hover:bg-[#181818]">05 // Engineering Journal</a>
-          <a href="/about" class="mobile-nav-link touch-target px-3 py-2 rounded hover:bg-[#181818]">06 // Institutional About</a>
-          <a href="/founder" class="mobile-nav-link touch-target px-3 py-2 rounded hover:bg-[#181818]">07 // Founder Dossier: Arjun Jayesh</a>
-          <a href="/chat" class="mobile-nav-link touch-target px-3 py-2 rounded hover:bg-[#181818]">08 // Terminal Console</a>
-          <a href="/ideas" class="mobile-nav-link touch-target px-3 py-2 rounded hover:bg-[#181818]">09 // Submit Project RFP</a>
-          <a href="/team" class="mobile-nav-link touch-target px-3 py-2 rounded hover:bg-[#181818]">10 // Engineering Team</a>
-          <a href="/apply" class="mobile-nav-link touch-target px-3 py-2 rounded hover:bg-[#181818]">11 // Careers & Applications</a>
-          <div class="pt-2 border-t border-[rgba(244,243,239,0.1)]">
+          <a href="/products" class="mobile-nav-link touch-target flex items-center gap-2.5 px-3 py-2 rounded-md hover:bg-[#181818] transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-[#FF5A52]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"/></svg>
+            <span>Products &amp; Deployments</span>
+          </a>
+          <a href="/#services" class="mobile-nav-link touch-target flex items-center gap-2.5 px-3 py-2 rounded-md hover:bg-[#181818] transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-[#FF5A52]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317a1 1 0 011.35-.936l1.12.448a1 1 0 00.95-.083l.985-.657a1 1 0 011.387.277l.657.985a1 1 0 00.894.445h1.184a1 1 0 01.99 1.14l-.168 1.18a1 1 0 00.39.94l.93.744a1 1 0 01.13 1.44l-.79.92a1 1 0 00-.22.88l.27 1.16a1 1 0 01-.72 1.2l-1.15.3a1 1 0 00-.68.68l-.3 1.15a1 1 0 01-1.2.72l-1.16-.27a1 1 0 00-.88.22l-.92.79a1 1 0 01-1.44-.13l-.744-.93a1 1 0 00-.94-.39l-1.18.168a1 1 0 01-1.14-.99V18.85a1 1 0 00-.445-.894l-.985-.657a1 1 0 01-.277-1.387l.657-.985a1 1 0 00.083-.95l-.448-1.12a1 1 0 01.936-1.35h1.18a1 1 0 00.89-.55l.52-1.05z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Capabilities &amp; Services</span>
+          </a>
+          <a href="/works" class="mobile-nav-link touch-target flex items-center gap-2.5 px-3 py-2 rounded-md hover:bg-[#181818] transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-[#FF5A52]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h7v6H4V5zm9 0h7v6h-7V5zM4 13h7v6H4v-6zm9 0h7v6h-7v-6z"/></svg>
+            <span>Showcase &amp; Projects</span>
+          </a>
+          <a href="/#rates" class="mobile-nav-link touch-target flex items-center gap-2.5 px-3 py-2 rounded-md hover:bg-[#181818] transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-[#FF5A52]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4h11M6 8h11M6 12h6a4 4 0 000-8M9 12l6 8"/></svg>
+            <span>Transparent Pricing</span>
+          </a>
+          <a href="/blog" class="mobile-nav-link touch-target flex items-center gap-2.5 px-3 py-2 rounded-md hover:bg-[#181818] transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-[#FF5A52]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l6 6v8a2 2 0 01-2 2zM14 4v6h6M8 13h8M8 17h5"/></svg>
+            <span>Engineering Blog</span>
+          </a>
+          <a href="/about" class="mobile-nav-link touch-target flex items-center gap-2.5 px-3 py-2 rounded-md hover:bg-[#181818] transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-[#FF5A52]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 16v-4m0-4h.01"/></svg>
+            <span>Institutional About</span>
+          </a>
+          <a href="/chat" class="mobile-nav-link touch-target flex items-center gap-2.5 px-3 py-2 rounded-md hover:bg-[#181818] transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-[#FF5A52]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 17l6-6-6-6m8 12h8"/></svg>
+            <span>Terminal Console</span>
+          </a>
+          <a href="/ideas" class="mobile-nav-link touch-target flex items-center gap-2.5 px-3 py-2 rounded-md hover:bg-[#181818] transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-[#FF5A52]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18h6m-5 3h4M12 2a7 7 0 00-4 12.74V16h8v-1.26A7 7 0 0012 2z"/></svg>
+            <span>Submit Project RFP</span>
+          </a>
+          <a href="/apply" class="mobile-nav-link touch-target flex items-center gap-2.5 px-3 py-2 rounded-md hover:bg-[#181818] transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-[#FF5A52]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path stroke-linecap="round" d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+            <span>Careers &amp; Roles</span>
+          </a>
+          <a href="/internships" class="mobile-nav-link touch-target flex items-center gap-2.5 px-3 py-2 rounded-md hover:bg-[#181818] transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-[#FF5A52]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M22 10l-10-5-10 5 10 5 10-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span>Student Internships</span>
+          </a>
+          <div class="sm:col-span-2 pt-2 mt-1 border-t border-[rgba(244,243,239,0.1)]">
             <button
               type="button"
               data-open-modal="engineer"
@@ -260,91 +292,210 @@ const pathSegments = Astro.url.pathname.split("/").filter(Boolean);
       <slot />
     </main>
 
-    {/* 5-Column Swiss Footer */}
+    {/* Universal Swiss Footer */}
     {!hideHeaderFooter && (
       <>
-      <footer class="bg-[#111111] text-[#F4F3EF] border-t border-[rgba(244,243,239,0.14)] pt-16 pb-28 md:pb-16 mt-20">
+      <footer class="bg-[#080808] text-[#F4F3EF] border-t border-[rgba(244,243,239,0.14)] pt-14 pb-28 md:pb-14 mt-20">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-12 border-b border-[rgba(244,243,239,0.1)]">
-          {/* Col 1: Brand & Status Pill */}
-          <div class="lg:col-span-1 space-y-4">
-            <a href="/" class="bo-badge logo-hover-target inline-block touch-target" aria-label="kinbo home">
-              <svg class="w-12 h-12" viewBox="0 0 120 120" role="img" aria-label="kinbo bo mark">
-                <use href="#bo-icon" />
-              </svg>
-            </a>
-            <div class="inline-flex items-center gap-2 px-2.5 py-1 bg-[#181818] border border-[rgba(244,243,239,0.14)] rounded-full">
-              <span class="w-2 h-2 rounded-full bg-[#34D399] animate-pulse"></span>
-              <span class="font-mono text-[12px] text-[rgba(244,243,239,0.85)]">Engineers Online</span>
-            </div>
-            <p class="text-xs text-[rgba(244,243,239,0.7)] leading-relaxed">
-              Direct access. No sales team. Direct engineer communication from day one.
+        {/* Top CTA Banner */}
+        <div class="rounded-[12px] bg-[#160D0D] border border-[rgba(217,38,28,0.35)] p-7 sm:p-10 mb-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-xl">
+            <span class="inline-block font-mono text-[10px] uppercase tracking-[0.12em] px-3 py-1 rounded-full bg-[#D9261C]/20 border border-[#D9261C]/40 text-[#FF5A52] mb-4">
+              DIRECT ENGINEERING // 01 SIGNAL
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-white leading-[1.12] mb-3">
+              Ready to build systems that stand?
+            </h2>
+            <p class="text-sm text-[rgba(244,243,239,0.75)] leading-relaxed">
+              Work directly with our engineers to scope, architect, and ship production software with zero sales layers.
             </p>
           </div>
-
-          {/* Col 2: Navigation */}
-          <div>
-            <div class="font-mono text-[12px] uppercase text-[#FF5A52] tracking-wider mb-4">
-              01 / NAVIGATION
+          <div class="flex flex-col gap-4 shrink-0">
+            <div class="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                data-open-modal="engineer"
+                class="bg-[#D9261C] hover:bg-[#B81D14] text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full transition-colors cursor-pointer"
+              >
+                Talk to an Engineer &rarr;
+              </button>
+              <a
+                href={`https://wa.me/${waCleanNumber || "919074811984"}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="border border-[rgba(244,243,239,0.28)] hover:border-white text-[#F4F3EF] text-xs sm:text-sm font-medium px-5 py-3 rounded-full transition-colors"
+              >
+                WhatsApp Engineer
+              </a>
             </div>
-            <ul class="space-y-2.5 text-sm text-[rgba(244,243,239,0.75)]">
+            <div class="flex flex-wrap items-center gap-4 text-xs text-[rgba(244,243,239,0.78)]">
+              <span>&#10003; Direct Engineer Access</span>
+              <span>&#10003; Fixed-Scope Milestones</span>
+              <span>&#10003; 100% IP Ownership</span>
+            </div>
+          </div>
+        </div>
+
+        {/* 5-Column Footer Grid */}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-[rgba(244,243,239,0.1)]">
+          {/* Col 1: Brand & Socials */}
+          <div class="lg:col-span-3 space-y-4">
+            <a href="/" class="kinbo-logo inline-block touch-target" aria-label="kinbo home">
+              <svg viewBox="0 0 170 46" class="h-8 w-auto" role="img" aria-label="kinbo">
+                <use href="#kinbo-logo-dark" />
+              </svg>
+            </a>
+            <p class="text-sm font-semibold text-white">Strong Systems. Deterministic Code.</p>
+            <p class="text-xs text-[rgba(244,243,239,0.68)] leading-relaxed">
+              Independent software engineering &amp; AI systems laboratory. Direct engineer communication from day one.
+            </p>
+            <div class="flex items-center gap-2.5 pt-1">
+              <a href={socialLinkedin} target={socialLinkedin.startsWith("http") ? "_blank" : undefined} rel={socialLinkedin.startsWith("http") ? "noopener noreferrer" : undefined} aria-label="LinkedIn" class="w-9 h-9 rounded-full border border-[rgba(244,243,239,0.2)] hover:border-[#D9261C] flex items-center justify-center text-[rgba(244,243,239,0.82)] hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              </a>
+              <a href={socialInstagram} target={socialInstagram.startsWith("http") ? "_blank" : undefined} rel={socialInstagram.startsWith("http") ? "noopener noreferrer" : undefined} aria-label="Instagram" class="w-9 h-9 rounded-full border border-[rgba(244,243,239,0.2)] hover:border-[#D9261C] flex items-center justify-center text-[rgba(244,243,239,0.82)] hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href={socialX} target={socialX.startsWith("http") ? "_blank" : undefined} rel={socialX.startsWith("http") ? "noopener noreferrer" : undefined} aria-label="X" class="w-9 h-9 rounded-full border border-[rgba(244,243,239,0.2)] hover:border-[#D9261C] flex items-center justify-center text-[rgba(244,243,239,0.82)] hover:text-white transition-colors">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href={socialGithub} target={socialGithub.startsWith("http") ? "_blank" : undefined} rel={socialGithub.startsWith("http") ? "noopener noreferrer" : undefined} aria-label="GitHub" class="w-9 h-9 rounded-full border border-[rgba(244,243,239,0.2)] hover:border-[#D9261C] flex items-center justify-center text-[rgba(244,243,239,0.82)] hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+              </a>
+            </div>
+          </div>
+
+          {/* Col 2: Navigate */}
+          <div class="lg:col-span-2">
+            <div class="font-mono text-[11px] uppercase text-[#FF5A52] tracking-wider mb-4">NAVIGATE</div>
+            <ul class="space-y-2 text-sm text-[rgba(244,243,239,0.75)]">
               <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+              <li><a href="/works" class="hover:text-white transition-colors">Projects</a></li>
+              <li><a href="/blog" class="hover:text-white transition-colors">Blog</a></li>
+              <li><a href="/#rates" class="hover:text-white transition-colors">Pricing</a></li>
               <li><a href="/about" class="hover:text-white transition-colors">About</a></li>
-              <li><a href="/founder" class="hover:text-white transition-colors">Founder</a></li>
-              <li><a href="/team" class="hover:text-white transition-colors">Team</a></li>
+              <li><a href="/internships" class="hover:text-white transition-colors">Internships</a></li>
+              <li><a href="/apply" class="hover:text-white transition-colors">Careers</a></li>
             </ul>
           </div>
 
-          {/* Col 3: Capabilities */}
-          <div>
-            <div class="font-mono text-[12px] uppercase text-[#FF5A52] tracking-wider mb-4">
-              02 / CAPABILITIES
-            </div>
-            <ul class="space-y-2.5 text-sm text-[rgba(244,243,239,0.75)]">
+          {/* Col 3: Services */}
+          <div class="lg:col-span-2">
+            <div class="font-mono text-[11px] uppercase text-[#FF5A52] tracking-wider mb-4">SERVICES</div>
+            <ul class="space-y-2 text-sm text-[rgba(244,243,239,0.75)]">
               <li><a href="/#services" class="hover:text-white transition-colors">Mobile Apps</a></li>
-              <li><a href="/#services" class="hover:text-white transition-colors">Websites & E-Com</a></li>
+              <li><a href="/#services" class="hover:text-white transition-colors">Websites &amp; E-Com</a></li>
               <li><a href="/#services" class="hover:text-white transition-colors">ERP Systems</a></li>
-              <li><a href="/#services" class="hover:text-white transition-colors">AI & Custom R&D</a></li>
-              <li><a href="/products" class="hover:text-white transition-colors">Products (/products)</a></li>
+              <li><a href="/#services" class="hover:text-white transition-colors">AI &amp; Custom R&amp;D</a></li>
+              <li><a href="/products" class="hover:text-white transition-colors">Product Platforms</a></li>
+              <li><a href="/ideas" class="hover:text-white transition-colors">Scope &amp; RFP</a></li>
             </ul>
           </div>
 
-          {/* Col 4: Engineering Desk */}
-          <div>
-            <div class="font-mono text-[12px] uppercase text-[#FF5A52] tracking-wider mb-4">
-              03 / ENGINEERING
+          {/* Col 4: Contact & Credentials */}
+          <div class="lg:col-span-2 space-y-3 text-sm text-[rgba(244,243,239,0.78)]">
+            <div class="font-mono text-[11px] uppercase text-[#FF5A52] tracking-wider mb-4">CREDS &amp; CONTACT</div>
+            <p class="text-xs leading-relaxed">
+              <strong class="text-white block">Kinbo Technologies</strong>
+            </p>
+            <p class="text-xs font-mono text-[rgba(244,243,239,0.7)]">
+              MSME: UDYAM-KL-13-0125829
+            </p>
+            <div class="space-y-1 text-xs">
+              <a href="mailto:contact@kinbosoft.com" class="block hover:text-white transition-colors">contact@kinbosoft.com</a>
+              <a href="mailto:arjun@kinbosoft.com" class="block hover:text-white transition-colors">arjun@kinbosoft.com</a>
+              <a href={`tel:+${waCleanNumber || "919074811984"}`} class="block hover:text-white transition-colors">+91 90748 11984</a>
             </div>
-            <ul class="space-y-2.5 text-sm text-[rgba(244,243,239,0.75)]">
-              <li><button type="button" data-open-modal="engineer" class="text-left hover:text-white transition-colors">Talk to an Engineer</button></li>
-              <li><a href="/#rates" class="hover:text-white transition-colors">Transparent Rates</a></li>
-              <li><a href="/ideas" class="hover:text-white transition-colors">RFP Estimator</a></li>
-              <li><a href="/chat" class="hover:text-white transition-colors">Terminal Chat</a></li>
-              <li><a href="/apply" class="hover:text-white transition-colors">Careers (/apply)</a></li>
-            </ul>
           </div>
 
-          {/* Col 5: Legal & Terms */}
-          <div>
-            <div class="font-mono text-[12px] uppercase text-[#FF5A52] tracking-wider mb-4">
-              04 / TERMS & GOV
+          {/* Col 5: Location Map (No Iframe) */}
+          <div class="lg:col-span-3">
+            <div class="font-mono text-[11px] uppercase text-[#FF5A52] tracking-wider mb-3">LOCATION</div>
+            <a
+              href="https://maps.google.com/?q=10.5276,76.2144"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Kinbo Technologies location on Google Maps"
+              class="block relative rounded-[8px] overflow-hidden border border-[rgba(244,243,239,0.16)] hover:border-[#D9261C] bg-[#111111] transition-colors group"
+            >
+              <img
+                src="/images/thrissur-map.png"
+                alt="Map of Kinbo Technologies location"
+                loading="lazy"
+                class="w-full h-36 object-cover grayscale invert contrast-125 opacity-85 group-hover:opacity-100 transition-opacity"
+              />
+              <span
+                aria-hidden="true"
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#D9261C] ring-4 ring-[#D9261C]/35 shadow-lg"
+              ></span>
+            </a>
+            <a
+              href="https://maps.google.com/?q=10.5276,76.2144"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block mt-2 font-mono text-[11px] text-[rgba(244,243,239,0.7)] hover:text-white transition-colors"
+            >
+              Open Map &rarr;
+            </a>
+          </div>
+        </div>
+
+        {/* 4-Item Highlights Strip */}
+        <div class="py-8 border-b border-[rgba(244,243,239,0.1)] grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-[#D9261C]/15 border border-[#D9261C]/30 flex items-center justify-center text-[#FF5A52] shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg>
             </div>
-            <ul class="space-y-2.5 text-sm text-[rgba(244,243,239,0.75)]">
-              <li><a href="/#lifelong-support" class="hover:text-white transition-colors">Lifelong Support*</a></li>
-              <li><a href="/#process" class="hover:text-white transition-colors">Ownership & Hosting</a></li>
-              <li><a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a></li>
-              <li><a href="/terms" class="hover:text-white transition-colors">Terms of Delivery</a></li>
-              <li><a href="/socials" class="hover:text-white transition-colors">Socials (/socials)</a></li>
-            </ul>
+            <div>
+              <div class="text-base font-semibold text-white tabular-nums">53+</div>
+              <div class="text-xs text-[rgba(244,243,239,0.65)]">Systems Engineered</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-[#D9261C]/15 border border-[#D9261C]/30 flex items-center justify-center text-[#FF5A52] shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <div>
+              <div class="text-base font-semibold text-white tabular-nums">100%</div>
+              <div class="text-xs text-[rgba(244,243,239,0.65)]">Day-1 IP Ownership</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-[#D9261C]/15 border border-[#D9261C]/30 flex items-center justify-center text-[#FF5A52] shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <div class="text-base font-semibold text-white">Direct</div>
+              <div class="text-xs text-[rgba(244,243,239,0.65)]">Engineer Access</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-[#D9261C]/15 border border-[#D9261C]/30 flex items-center justify-center text-[#FF5A52] shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <div class="text-base font-semibold text-white">MSME</div>
+              <div class="text-xs text-[rgba(244,243,239,0.65)]">UDYAM-KL-13-0125829</div>
+            </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[rgba(244,243,239,0.5)]">
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[rgba(244,243,239,0.6)]">
           <div>
-            © 2026 KINBO TECHNOLOGIES PRIVATE LIMITED | 01 SIGNAL · KINBOSOFT.COM
+            &copy; 2026 Kinbo Technologies. Software &amp; AI Systems Lab.
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
+            <span class="text-[rgba(244,243,239,0.25)]">|</span>
+            <a href="/terms" class="hover:text-white transition-colors">Terms</a>
+            <span class="text-[rgba(244,243,239,0.25)]">|</span>
+            <a href="/internships" class="hover:text-white transition-colors">Internships</a>
+            <span class="text-[rgba(244,243,239,0.25)]">|</span>
+            <a href="/sitemap.xml" class="hover:text-white transition-colors">Sitemap</a>
           </div>
           <div>
-            100% Day-1 Source Code Ownership · Direct-to-Engineer Model
+            Engineered in Kerala. <span class="text-[#D9261C]">&hearts;</span>
           </div>
         </div>
       </div>
@@ -379,36 +530,56 @@ const pathSegments = Astro.url.pathname.split("/").filter(Boolean);
     <DirectEngineerModal client:idle whatsappNumber={whatsappNumber} />
 
     {/* Mobile Navigation Drawer Script */}
-    <script>
-      const toggle = document.getElementById('mobile-nav-toggle');
-      const drawer = document.getElementById('mobile-nav-drawer');
+    <script is:inline>
+      (() => {
+        const initMobileNav = () => {
+          const toggle = document.getElementById('mobile-nav-toggle');
+          const drawer = document.getElementById('mobile-nav-drawer');
+          if (!toggle || !drawer || toggle.dataset.bound === 'true') return;
+          toggle.dataset.bound = 'true';
 
-      if (toggle && drawer) {
-        const toggleMenu = (open?: boolean) => {
-          const isCurrentlyOpen = toggle.getAttribute('aria-expanded') === 'true';
-          const shouldOpen = open !== undefined ? open : !isCurrentlyOpen;
-          toggle.setAttribute('aria-expanded', String(shouldOpen));
-          if (shouldOpen) {
-            drawer.classList.remove('hidden');
-          } else {
-            drawer.classList.add('hidden');
-          }
+          const setOpen = (open) => {
+            toggle.setAttribute('aria-expanded', String(open));
+            drawer.classList.toggle('hidden', !open);
+          };
+
+          toggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+            setOpen(!isOpen);
+          });
+
+          document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+            link.addEventListener('click', () => setOpen(false));
+          });
+
+          document.addEventListener('click', (e) => {
+            if (
+              toggle.getAttribute('aria-expanded') === 'true' &&
+              !drawer.contains(e.target) &&
+              !toggle.contains(e.target)
+            ) {
+              setOpen(false);
+            }
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+              setOpen(false);
+              toggle.focus();
+            }
+          });
         };
 
-        toggle.addEventListener('click', () => toggleMenu());
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initMobileNav);
+        } else {
+          initMobileNav();
+        }
+      })();
+    </script>
 
-        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-          link.addEventListener('click', () => toggleMenu(false));
-        });
-
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-            toggleMenu(false);
-            toggle.focus();
-          }
-        });
-      }
-
+    <script>
       // WebMCP (Web Model Context Protocol) Browser Agent Tool Registration
       if (typeof window !== 'undefined') {
         const mc = (window as any).modelContext || (navigator as any).modelContext || (document as any).modelContext;

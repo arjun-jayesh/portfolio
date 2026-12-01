@@ -6,6 +6,10 @@ import Analytics from '@vercel/analytics/astro';
 let whatsappNumber = "919846547132";
 let whatsappMessage = "Hi kinbo, I would like to talk directly to an engineer about a software project.";
 let companyName = "KINBO TECHNOLOGIES PRIVATE LIMITED";
+let socialLinkedin = "/socials";
+let socialInstagram = "/socials";
+let socialX = "/socials";
+let socialGithub = "/socials";
 
 if (supabase) {
   try {
@@ -24,6 +28,10 @@ if (supabase) {
       if (entData.data.company_name) {
         companyName = entData.data.company_name;
       }
+      if (entData.data.social_linkedin) socialLinkedin = entData.data.social_linkedin;
+      if (entData.data.social_instagram) socialInstagram = entData.data.social_instagram;
+      if (entData.data.social_x) socialX = entData.data.social_x;
+      if (entData.data.social_github) socialGithub = entData.data.social_github;
     }
   } catch (e) {
     console.error("SSR site_config fetch error in index.astro:", e);
@@ -449,23 +457,25 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 44px;
-      min-height: 44px;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: var(--radius-sm);
+      width: 40px;
+      height: 40px;
+      background: #181818;
+      border: 1px solid rgba(244, 243, 239, 0.16);
+      border-radius: 9999px;
       color: var(--ink-light);
       cursor: pointer;
     }
     @media (min-width: 768px) {
-      .nav-links { display: flex; }
+      .nav-links { display: flex; gap: 4px; }
+      .nav-links a { font-size: 0.8125rem; letter-spacing: 0.02em; padding-inline: 12px; }
       .nav-cta-desktop { display: inline-flex; }
-      .menu-toggle { display: none; }
     }
 
     .mobile-drawer {
       pointer-events: auto;
       max-width: var(--container);
+      max-height: 80vh;
+      overflow-y: auto;
       margin: 8px auto 0;
       background-color: var(--carbon);
       border: 1px solid rgba(244, 243, 239, 0.22);
@@ -476,18 +486,38 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     }
     .mobile-drawer[hidden] { display: none; }
     .mobile-drawer nav {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 4px;
+    }
+    @media (min-width: 640px) {
+      .mobile-drawer {
+        max-width: 680px;
+      }
+      .mobile-drawer nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 12px;
+      }
+      .mobile-drawer-head,
+      .mobile-drawer .btn {
+        grid-column: 1 / -1;
+      }
     }
     .mobile-drawer a {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      min-height: 44px;
-      padding: 10px 8px;
+      gap: 10px;
+      min-height: 40px;
+      padding: 8px 10px;
       border-bottom: 1px solid var(--rule-dark);
+      font-size: 0.875rem;
       font-weight: 500;
+    }
+    .mobile-drawer .drawer-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: var(--signal-dark-bg);
     }
     .mobile-drawer .btn {
       width: 100%;
@@ -1797,13 +1827,12 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="/products">Products</a>
-        <a href="#services">Services</a>
-        <a href="/works">Showcase</a>
-        <a href="/blog">Journal</a>
-        <a href="#rates">Rates</a>
-        <a href="/founder">Founder</a>
-        <a href="/chat">Console</a>
+        <a href="/works">Projects</a>
+        <a href="/blog">Blog</a>
+        <a href="#rates">Pricing</a>
+        <a href="/about">About</a>
+        <a href="/internships">Internships</a>
+        <a href="/apply">Careers</a>
       </nav>
 
       <div class="nav-actions">
@@ -1812,8 +1841,8 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
         </button>
 
         <button id="mobileMenuBtn" type="button" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path stroke-linecap="square" d="M3 7h18M3 17h18"/>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"/>
           </svg>
         </button>
       </div>
@@ -1821,23 +1850,19 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 
     <div id="mobileDrawer" class="mobile-drawer" hidden>
       <nav aria-label="Mobile navigation">
-        <div style="padding: 6px 8px; border-bottom: 1px solid var(--rule-dark); margin-bottom: 4px;">
+        <div class="mobile-drawer-head" style="padding: 6px 8px; border-bottom: 1px solid var(--rule-dark); margin-bottom: 4px;">
           <span class="mono-label mono-accent-dark">NAVIGATION INDEX // DESTINATIONS</span>
         </div>
-        <a href="/products" class="mobile-link"><span>01 // Products & Deployments</span><span class="mono-label">&rarr;</span></a>
-        <a href="#services" class="mobile-link"><span>02 // Capabilities & Services</span><span class="mono-label">&rarr;</span></a>
-        <a href="/works" class="mobile-link"><span>03 // Showcase & Client Works</span><span class="mono-label">&rarr;</span></a>
-        <a href="#deployments" class="mobile-link"><span>04 // Active Deployments Spec</span><span class="mono-label">&rarr;</span></a>
-        <a href="#disciplines" class="mobile-link"><span>05 // Engineering Disciplines</span><span class="mono-label">&rarr;</span></a>
-        <a href="#process" class="mobile-link"><span>06 // Research & Build Process</span><span class="mono-label">&rarr;</span></a>
-        <a href="#rates" class="mobile-link"><span>07 // Transparent Rates & Estimator</span><span class="mono-label">&rarr;</span></a>
-        <a href="/blog" class="mobile-link"><span>08 // Engineering Journal</span><span class="mono-label">&rarr;</span></a>
-        <a href="#faq" class="mobile-link"><span>09 // Architecture FAQ</span><span class="mono-label">&rarr;</span></a>
-        <a href="/about" class="mobile-link"><span>10 // Institutional About</span><span class="mono-label">&rarr;</span></a>
-        <a href="/founder" class="mobile-link"><span>11 // Founder Dossier: Arjun Jayesh</span><span class="mono-label">&rarr;</span></a>
-        <a href="/chat" class="mobile-link"><span>12 // Interactive Terminal Console</span><span class="mono-label">&rarr;</span></a>
-        <a href="/ideas" class="mobile-link"><span>13 // Submit Project RFP</span><span class="mono-label">&rarr;</span></a>
-        <a href="/apply" class="mobile-link"><span>14 // Careers & Applications</span><span class="mono-label">&rarr;</span></a>
+        <a href="/products" class="mobile-link"><svg class="drawer-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"/></svg><span>Products &amp; Deployments</span></a>
+        <a href="#services" class="mobile-link"><svg class="drawer-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9l2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9l2.12-2.12"/></svg><span>Capabilities &amp; Services</span></a>
+        <a href="/works" class="mobile-link"><svg class="drawer-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h7v6H4V5zm9 0h7v6h-7V5zM4 13h7v6H4v-6zm9 0h7v6h-7v-6z"/></svg><span>Showcase &amp; Projects</span></a>
+        <a href="#rates" class="mobile-link"><svg class="drawer-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4h11M6 8h11M6 12h6a4 4 0 000-8M9 12l6 8"/></svg><span>Transparent Pricing</span></a>
+        <a href="/blog" class="mobile-link"><svg class="drawer-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l6 6v8a2 2 0 01-2 2zM14 4v6h6M8 13h8M8 17h5"/></svg><span>Engineering Blog</span></a>
+        <a href="/about" class="mobile-link"><svg class="drawer-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 16v-4m0-4h.01"/></svg><span>Institutional About</span></a>
+        <a href="/chat" class="mobile-link"><svg class="drawer-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 17l6-6-6-6m8 12h8"/></svg><span>Terminal Console</span></a>
+        <a href="/ideas" class="mobile-link"><svg class="drawer-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18h6m-5 3h4M12 2a7 7 0 00-4 12.74V16h8v-1.26A7 7 0 0012 2z"/></svg><span>Submit Project RFP</span></a>
+        <a href="/apply" class="mobile-link"><svg class="drawer-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path stroke-linecap="round" d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg><span>Careers &amp; Roles</span></a>
+        <a href="/internships" class="mobile-link"><svg class="drawer-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M22 10l-10-5-10 5 10 5 10-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>Student Internships</span></a>
         <button type="button" class="btn btn-light mobile-link" data-open-brief data-prefill="Mobile Menu Navigation">
           Talk Directly to an Engineer &rarr;
         </button>
@@ -1875,12 +1900,12 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     </section>
 
     <!-- =======================================================================
-         SECTION 01 - DIRECT-TO-ENGINEER FULL-BLEED IMAGE SPREAD + ANSWER-FIRST
+         SECTION 01 - EDITORIAL DIRECT-TO-ENGINEER SPREAD (CURATED MONOCHROME)
          ======================================================================= -->
-    <section id="direct" class="spread-direct arch-fallback theme-dark" aria-labelledby="direct-heading">
+    <section id="direct" class="spread-direct arch-fallback theme-dark" aria-labelledby="direct-heading" style="min-height: 540px; display: flex; flex-direction: column; justify-content: space-between; padding: 64px 0 48px;">
       <img
-        src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=75"
-        srcset="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=75 1400w"
+        src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80"
+        srcset="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80 1400w"
         sizes="100vw"
         alt="Minimalist concrete and glass engineering studio interior"
         width="1400"
@@ -1888,31 +1913,62 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
         loading="lazy"
         decoding="async"
         class="photo-bg js-fallback-img"
+        style="filter: grayscale(100%) contrast(112%); opacity: 0.52;"
       >
-      <div class="scrim-spread" aria-hidden="true"></div>
+      <div class="scrim-spread" aria-hidden="true" style="background: linear-gradient(180deg, rgba(5,5,5,0.62) 0%, rgba(5,5,5,0.45) 45%, rgba(5,5,5,0.88) 100%);"></div>
 
-      <div class="container spread-direct-inner">
-        <div>
-          <span class="mono-label mono-accent-dark">01 / ZERO SALES TEAM</span>
-          <h2 id="direct-heading" class="display-title spread-headline" style="margin-top:12px;">
-            We don&rsquo;t have a sales team. You talk directly to the engineer from day one.
-          </h2>
+      <div class="container" style="position: relative; z-index: 2; padding-top: 24px;">
+        <span class="mono-label mono-accent-dark" style="display: block; margin-bottom: 14px;">01 / ZERO SALES TEAM &middot; DIRECT TO ENGINEER</span>
+        <h2 id="direct-heading" class="display-title" style="font-size: clamp(2.25rem, 5.2vw, 4.25rem); line-height: 1.02; letter-spacing: -0.04em; color: #FFFFFF; max-width: 18ch; margin: 0 0 28px 0;">
+          Apps, ERPs, AI &amp; Rust. <span style="color: rgba(244,243,239,0.52); font-weight: 500;">100% yours.</span><br>
+          From ₹7,000.
+        </h2>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+          <a href="#rates" class="btn btn-outline-dark" style="border-radius: 4px; padding: 11px 22px; font-size: 0.875rem;">
+            See the rates
+          </a>
+          <button type="button" class="btn btn-light" data-open-brief data-prefill="Direct Engineer Discussion" style="border-radius: 4px; padding: 11px 22px; font-size: 0.875rem;">
+            Talk to an Engineer
+          </button>
         </div>
 
-        <!-- Answer-First 60-Word Factual Summary Island -->
-        <div class="answer-island">
-          <span class="mono-label mono-accent-dark">FACTUAL SUMMARY</span>
-          <p>
-            kinbo builds state-of-the-art mobile apps, websites, ERPs, AI integrations, and custom Python or Rust systems for organizations from education to industry. Transparent rates start at ₹7,000, delivered in disciplined Research&ndash;Build&ndash;Refine stages with 100% Day-1 source-code ownership, milestone payments, and lifelong support* - priced so your dreams never stop.
-          </p>
+        <!-- Translucent Stack Icons Strip inside Photo Spread -->
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px;">
+          {[
+            { name: 'Flutter', path: 'M14 3L4 13l3 3L20 3h-6zm0 9l-5 5 5 5h6l-5-5 5-5h-6z' },
+            { name: 'Next.js', path: 'M12 2a10 10 0 100 20 10 10 0 000-20zm-3 13V9l7 8.5V9' },
+            { name: 'Python', path: 'M12 2c-3 0-3 2-3 2v2h6v1H7s-3 0-3 3 2.5 3 2.5 3H8v-2s0-2 2-2h4s2 0 2-2V4s0-2-4-2zm0 20c3 0 3-2 3-2v-2H9v-1h8s3 0 3-3-2.5-3-2.5-3H16v2s0 2-2 2h-4s-2 0-2 2v5s0 2 4 2z' },
+            { name: 'Rust', path: 'M12 3a9 9 0 100 18 9 9 0 000-18zm-3 6h5a2 2 0 010 4H9V9zm0 4h3l3 3' },
+            { name: 'FastAPI', path: 'M13 2L4 14h7l-1 8 9-12h-7l1-8z' },
+            { name: 'PostgreSQL', path: 'M12 3C7 3 4 5 4 8v8c0 3 3 5 8 5s8-2 8-5V8c0-3-3-5-8-5z' },
+            { name: 'TypeScript', path: 'M4 4h16v16H4V4zm4 6h5m-2.5 0v6m5.5-6h2.5a1.5 1.5 0 010 3h-2.5a1.5 1.5 0 000 3h2.5' },
+            { name: 'Astro', path: 'M12 3l6 15-4-2-2 5-2-5-4 2 6-15z' }
+          ].map((tech) => (
+            <span style="display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 9999px; background: rgba(17,17,17,0.58); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(244,243,239,0.18); font-size: 0.78rem; font-weight: 500; color: rgba(244,243,239,0.92);">
+              <svg width="13" height="13" fill="none" stroke="#FF5A52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d={tech.path} /></svg>
+              <span>{tech.name}</span>
+            </span>
+          ))}
         </div>
       </div>
 
-      <div class="spread-strip">
-        <div class="container spread-strip-grid">
-          <div class="strip-item"><span class="strip-dot" aria-hidden="true"></span><span>100% Day-1 Source-Code Ownership</span></div>
-          <div class="strip-item"><span class="strip-dot" aria-hidden="true"></span><span>30 / 40 / 30 Milestone Payment Gates</span></div>
-          <div class="strip-item"><span class="strip-dot" aria-hidden="true"></span><span>Direct Engineer Reply &lt; 4 Business Hours</span></div>
+      <div class="container" style="position: relative; z-index: 2; margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(244,243,239,0.18); display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px;">
+        <div>
+          <div style="font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 300; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.1; font-variant-numeric: tabular-nums;">₹7,000</div>
+          <div style="font-size: 0.8125rem; color: rgba(244,243,239,0.72); margin-top: 6px;">Transparent starting rate</div>
+        </div>
+        <div>
+          <div style="font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 300; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.1; font-variant-numeric: tabular-nums;">100%</div>
+          <div style="font-size: 0.8125rem; color: rgba(244,243,239,0.72); margin-top: 6px;">Day-1 source-code ownership</div>
+        </div>
+        <div>
+          <div style="font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 300; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.1; font-variant-numeric: tabular-nums;">3 Stages</div>
+          <div style="font-size: 0.8125rem; color: rgba(244,243,239,0.72); margin-top: 6px;">Research &ndash; Build &ndash; Refine</div>
+        </div>
+        <div>
+          <div style="font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 300; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.1;">Lifelong*</div>
+          <div style="font-size: 0.8125rem; color: rgba(244,243,239,0.72); margin-top: 6px;">Direct engineer support</div>
         </div>
       </div>
     </section>
@@ -2303,15 +2359,27 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
          ======================================================================= -->
     <section id="rates" class="section-pad" aria-labelledby="rates-heading">
       <div class="container">
-        <div class="sec-head">
-          <div>
+        <div class="sec-head" style="position: relative; overflow: hidden; border: 1px solid var(--rule-light); border-radius: var(--radius-md); min-height: 220px; padding: 44px 36px; margin-bottom: 32px; align-items: flex-end;">
+          <img
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.48;"
+          />
+          <div
+            aria-hidden="true"
+            style="position: absolute; inset: 0; background: linear-gradient(105deg, rgba(244,243,239,0.92) 30%, rgba(244,243,239,0.72) 68%, rgba(244,243,239,0.45) 100%);"
+          ></div>
+          <div style="position: relative; z-index: 1;">
             <span class="mono-label mono-accent-light">05 / TRANSPARENT RATES</span>
             <h2 id="rates-heading" class="display-title sec-title">
               Clear math. Zero guesswork.
             </h2>
           </div>
 
-          <div class="currency-toggle" role="group" aria-label="Select display currency">
+          <div class="currency-toggle" role="group" aria-label="Select display currency" style="position: relative; z-index: 1;">
             <button type="button" class="curr-btn is-active" data-currency="INR" aria-pressed="true">INR (₹)</button>
             <button type="button" class="curr-btn" data-currency="USD" aria-pressed="false">USD ($)</button>
           </div>
@@ -2475,6 +2543,39 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     </section>
 
     <!-- =======================================================================
+         INTERNSHIPS AT KINBO TECHNOLOGIES
+         ======================================================================= -->
+    <section
+      id="internships"
+      aria-labelledby="internships-heading"
+      style="background: var(--ground); color: var(--ink-dark); border-top: 1px solid var(--rule-light); padding: 64px 0;"
+    >
+      <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
+        <div style="max-width: 720px;">
+          <p class="mono-label" style="color: var(--signal-light-bg); margin: 0 0 8px 0;">
+            ACADEMIC &amp; ENGINEERING OUTREACH
+          </p>
+          <h2 id="internships-heading" style="font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 600; letter-spacing: -0.02em; margin: 0 0 10px 0;">
+            Internships at Kinbo Technologies
+          </h2>
+          <p style="margin: 0; color: var(--ink-dark-muted); font-size: 1rem; line-height: 1.55;">
+            Online, project-driven internships across software engineering, applied research, and systems analysis (₹0 student fee).
+          </p>
+        </div>
+        <div>
+          <a
+            href="/internships"
+            class="btn"
+            style="background: var(--carbon); color: var(--ink-light); border: 1px solid var(--carbon); padding: 14px 24px; border-radius: var(--radius-sm); font-weight: 500; display: inline-flex; align-items: center; gap: 8px;"
+          >
+            <span>View Tracks &amp; Apply</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
          SECTION 07 - CLOSING FULL-BLEED IMAGE SPREAD
          ======================================================================= -->
     <section class="closing-spread arch-fallback theme-dark" aria-labelledby="closing-heading">
@@ -2514,70 +2615,185 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   </main>
 
   <!-- =========================================================================
-       5-COLUMN SWISS FOOTER
+       UNIVERSAL 5-COLUMN SWISS FOOTER + THRISSUR MAP
        ========================================================================= -->
-  <footer class="site-footer theme-dark">
-    <div class="container footer-grid">
-      <!-- Col 1: Standalone 'bo' Mark -->
-      <div class="footer-brand-col">
-        <div class="bo-badge">
-          <svg viewBox="0 0 120 120" role="img" aria-label="kinbo bo mark"><use href="#bo-icon"></use></svg>
+  <footer class="site-footer theme-dark" style="background: #080808; padding-top: 56px;">
+    <div class="container">
+      <!-- Top CTA Banner -->
+      <div style="border-radius: 12px; background: #160D0D; border: 1px solid rgba(217,38,28,0.35); padding: 32px; margin-bottom: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
+        <div style="max-width: 560px;">
+          <span class="mono-label" style="display: inline-block; padding: 4px 12px; border-radius: 9999px; background: rgba(217,38,28,0.2); border: 1px solid rgba(217,38,28,0.4); color: #FF5A52; margin-bottom: 14px;">
+            DIRECT ENGINEERING // 01 SIGNAL
+          </span>
+          <h2 class="display-title" style="font-size: clamp(1.5rem, 3vw, 2.25rem); margin: 0 0 10px 0; color: #FFFFFF;">
+            Ready to build systems that stand?
+          </h2>
+          <p style="margin: 0; font-size: 0.9375rem; color: var(--ink-light-muted);">
+            Work directly with our engineers to scope, architect, and ship production software with zero sales layers.
+          </p>
         </div>
-        <div class="status-pill">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Engineers Online &middot; Direct Access</span>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <button type="button" class="btn" data-open-brief data-prefill="Footer CTA Brief" style="background: #D9261C; color: #FFFFFF; border: 1px solid #D9261C; border-radius: 9999px; padding: 12px 22px; font-weight: 500; cursor: pointer;">
+              Talk to an Engineer &rarr;
+            </button>
+            <a href="https://wa.me/919074811984" target="_blank" rel="noopener noreferrer" class="btn" style="border: 1px solid rgba(244,243,239,0.28); color: #F4F3EF; border-radius: 9999px; padding: 12px 22px; font-weight: 500;">
+              WhatsApp Engineer
+            </a>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--ink-light-muted);">
+            <span>&#10003; Direct Engineer Access</span>
+            <span>&#10003; Fixed-Scope Milestones</span>
+            <span>&#10003; 100% IP Ownership</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-grid">
+      <!-- Col 1: Brand & Socials -->
+      <div class="footer-brand-col">
+        <a href="#top" class="kinbo-logo" aria-label="kinbo home">
+          <svg viewBox="0 0 170 46" role="img" aria-label="kinbo"><use href="#kinbo-logo-dark"></use></svg>
+        </a>
+        <p style="margin: 8px 0 4px; font-weight: 600; color: #FFFFFF; font-size: 0.9rem;">Strong Systems. Deterministic Code.</p>
+        <p style="margin: 0 0 12px; font-size: 0.8rem; color: var(--ink-light-muted); line-height: 1.5;">
+          Independent software &amp; AI engineering laboratory. Direct engineer communication from day one.
+        </p>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <a href={socialLinkedin} target={socialLinkedin.startsWith("http") ? "_blank" : undefined} rel={socialLinkedin.startsWith("http") ? "noopener noreferrer" : undefined} aria-label="LinkedIn" style="width: 36px; height: 36px; border-radius: 9999px; border: 1px solid var(--rule-dark); display: inline-flex; align-items: center; justify-content: center; color: var(--ink-light);">
+            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <a href={socialInstagram} target={socialInstagram.startsWith("http") ? "_blank" : undefined} rel={socialInstagram.startsWith("http") ? "noopener noreferrer" : undefined} aria-label="Instagram" style="width: 36px; height: 36px; border-radius: 9999px; border: 1px solid var(--rule-dark); display: inline-flex; align-items: center; justify-content: center; color: var(--ink-light);">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href={socialX} target={socialX.startsWith("http") ? "_blank" : undefined} rel={socialX.startsWith("http") ? "noopener noreferrer" : undefined} aria-label="X" style="width: 36px; height: 36px; border-radius: 9999px; border: 1px solid var(--rule-dark); display: inline-flex; align-items: center; justify-content: center; color: var(--ink-light);">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href={socialGithub} target={socialGithub.startsWith("http") ? "_blank" : undefined} rel={socialGithub.startsWith("http") ? "noopener noreferrer" : undefined} aria-label="GitHub" style="width: 36px; height: 36px; border-radius: 9999px; border: 1px solid var(--rule-dark); display: inline-flex; align-items: center; justify-content: center; color: var(--ink-light);">
+            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+          </a>
         </div>
       </div>
 
-      <!-- Col 2: Navigation -->
+      <!-- Col 2: Navigate -->
       <div class="footer-col">
-        <h3>Navigation</h3>
+        <h3>Navigate</h3>
         <ul>
-          <li><a href="#direct">Direct to Engineer</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#disciplines">Disciplines</a></li>
-          <li><a href="#process">Process</a></li>
+          <li><a href="#top">Home</a></li>
+          <li><a href="/works">Projects</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="#rates">Pricing</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/internships">Internships</a></li>
+          <li><a href="/apply">Careers</a></li>
         </ul>
       </div>
 
-      <!-- Col 3: Capabilities -->
+      <!-- Col 3: Services -->
       <div class="footer-col">
-        <h3>Capabilities</h3>
+        <h3>Services</h3>
         <ul>
           <li><a href="#services" data-jump-cat="apps">Mobile Apps</a></li>
           <li><a href="#services" data-jump-cat="websites">Websites &amp; E-Com</a></li>
           <li><a href="#services" data-jump-cat="erp">ERP Systems</a></li>
           <li><a href="#services" data-jump-cat="ai">AI &amp; Custom R&amp;D</a></li>
+          <li><a href="/products">Product Platforms</a></li>
+          <li><a href="/ideas">Scope &amp; RFP</a></li>
         </ul>
       </div>
 
-      <!-- Col 4: Engineering Desk -->
+      <!-- Col 4: Credentials & Contact -->
       <div class="footer-col">
-        <h3>Engineering Desk</h3>
+        <h3>Creds &amp; Contact</h3>
         <ul>
-          <li><button type="button" data-open-brief data-prefill="Engineering Brief">Talk to an Engineer</button></li>
-          <li><a href="#rates">Transparent Rates</a></li>
-          <li><a href="#estimator">Scope Estimator</a></li>
-          <li><a href="#faq">Technical FAQ</a></li>
+          <li><strong style="color: #FFFFFF;">Kinbo Technologies</strong></li>
+          <li style="font-family: var(--font-mono); font-size: 0.78rem;">MSME: UDYAM-KL-13-0125829</li>
+          <li><a href="mailto:contact@kinbosoft.com">contact@kinbosoft.com</a></li>
+          <li><a href="mailto:arjun@kinbosoft.com">arjun@kinbosoft.com</a></li>
+          <li><a href="tel:+919074811984">+91 90748 11984</a></li>
         </ul>
       </div>
 
-      <!-- Col 5: Legal & Terms -->
+      <!-- Col 5: Location Map (No Iframe) -->
       <div class="footer-col">
-        <h3>Legal &amp; Terms</h3>
-        <ul>
-          <li><a href="#lifelong-support">Lifelong Support*</a></li>
-          <li><a href="#rates">Ownership &amp; Hosting</a></li>
-          <li><a href="#faq">Privacy &amp; Data</a></li>
-          <li><a href="#faq">Terms of Delivery</a></li>
-        </ul>
+        <h3>Location</h3>
+        <a
+          href="https://maps.google.com/?q=10.5276,76.2144"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open Kinbo Technologies location on Google Maps"
+          style="display: block; position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--rule-dark); background: #111111;"
+        >
+          <img
+            src="/images/thrissur-map.png"
+            alt="Map of Kinbo Technologies location"
+            style="width: 100%; height: 144px; object-fit: cover; filter: grayscale(100%) invert(92%) contrast(120%); opacity: 0.85; display: block;"
+            loading="lazy"
+          />
+          <span
+            aria-hidden="true"
+            style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 14px; height: 14px; border-radius: 9999px; background: #D9261C; box-shadow: 0 0 0 5px rgba(217, 38, 28, 0.35);"
+          ></span>
+        </a>
+        <a
+          href="https://maps.google.com/?q=10.5276,76.2144"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="display: inline-block; margin-top: 8px; font-family: var(--font-mono); font-size: 0.75rem;"
+        >
+          Open Map &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- 4-Item Highlights Strip -->
+    <div class="container" style="padding: 28px 20px; border-top: 1px solid var(--rule-dark); border-bottom: 1px solid var(--rule-dark); display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 40px; height: 40px; border-radius: 9999px; background: rgba(217,38,28,0.16); border: 1px solid rgba(217,38,28,0.3); display: flex; align-items: center; justify-content: center; color: #FF5A52; flex-shrink: 0;">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg>
+        </div>
+        <div>
+          <div style="font-weight: 600; color: #FFFFFF;">53+</div>
+          <div style="font-size: 0.75rem; color: var(--ink-light-muted);">Systems Engineered</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 40px; height: 40px; border-radius: 9999px; background: rgba(217,38,28,0.16); border: 1px solid rgba(217,38,28,0.3); display: flex; align-items: center; justify-content: center; color: #FF5A52; flex-shrink: 0;">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <div>
+          <div style="font-weight: 600; color: #FFFFFF;">100%</div>
+          <div style="font-size: 0.75rem; color: var(--ink-light-muted);">Day-1 IP Ownership</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 40px; height: 40px; border-radius: 9999px; background: rgba(217,38,28,0.16); border: 1px solid rgba(217,38,28,0.3); display: flex; align-items: center; justify-content: center; color: #FF5A52; flex-shrink: 0;">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <div>
+          <div style="font-weight: 600; color: #FFFFFF;">Direct</div>
+          <div style="font-size: 0.75rem; color: var(--ink-light-muted);">Engineer Access</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 40px; height: 40px; border-radius: 9999px; background: rgba(217,38,28,0.16); border: 1px solid rgba(217,38,28,0.3); display: flex; align-items: center; justify-content: center; color: #FF5A52; flex-shrink: 0;">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <div style="font-weight: 600; color: #FFFFFF;">MSME</div>
+          <div style="font-size: 0.75rem; color: var(--ink-light-muted);">UDYAM-KL-13-0125829</div>
+        </div>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <span>&copy; 2026 kinbo</span>
-        <span>01 SIGNAL &middot; KINBOSOFT.COM</span>
+      <div class="container footer-bottom-inner" style="flex-wrap: wrap; gap: 12px;">
+        <span>&copy; 2026 Kinbo Technologies. Software &amp; AI Systems Lab.</span>
+        <span style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms</a> | <a href="/internships">Internships</a> | <a href="/sitemap.xml">Sitemap</a>
+        </span>
+        <span>Engineered in Kerala. <span style="color: #D9261C;">&hearts;</span></span>
       </div>
     </div>
   </footer>
@@ -2949,8 +3165,15 @@ const defaultWaUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
         mobileMenuBtn.setAttribute('aria-expanded', String(open));
       }
 
-      mobileMenuBtn.addEventListener('click', () => {
+      mobileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         setDrawerOpen(mobileDrawer.hidden);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!mobileDrawer.hidden && !mobileDrawer.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+          setDrawerOpen(false);
+        }
       });
 
       document.querySelectorAll('.mobile-link').forEach((el) => {

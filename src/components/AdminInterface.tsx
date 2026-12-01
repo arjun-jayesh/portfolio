@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "preact/hooks";
 import SeoDashboard from "./admin/SeoDashboard";
 import ShowcaseManager from "./admin/ShowcaseManager";
+import BlogManager from "./admin/BlogManager";
 
 // ─── Cloudinary Upload Helper ───
 async function uploadToCloudinary(file: File): Promise<string | null> {
@@ -329,41 +330,7 @@ export default function AdminInterface({ csrfToken }: AdminInterfaceProps = {}) 
                 
                 <div class="max-w-7xl mx-auto p-8 lg:p-12 pb-32">
             {activeTab === "blog" && (
-                <div class="space-y-6">
-                    {!editingPost && !isNewPost ? (
-                        <>
-                            <div class="flex justify-between items-center">
-                                <h2 class="font-sans text-xl font-bold text-offwhite uppercase tracking-wider">Posts</h2>
-                                <button
-                                    onClick={() => setIsNewPost(true)}
-                                    class="bg-[#D9261C] text-charcoal px-4 py-2 rounded font-sans text-xs font-bold uppercase tracking-widest hover:bg-[#B81D14] transition-all"
-                                >
-                                    + New Post
-                                </button>
-                            </div>
-                            <div class="grid gap-4">
-                                {posts.map((p) => (
-                                    <div key={p.slug} class="p-4 bg-charcoal-light/20 border border-charcoal-light/30 rounded-lg flex justify-between items-center hover:border-[#D9261C]/30 transition-all">
-                                        <div>
-                                            <h4 class="text-offwhite font-sans font-medium">{p.slug}</h4>
-                                            <p class="text-[10px] text-muted font-mono uppercase">MDX File Interface</p>
-                                        </div>
-                                        <div class="flex gap-4">
-                                            <button onClick={() => setEditingPost(p)} class="text-[#FF5A52] font-mono text-[10px] uppercase hover:underline">[ EDIT ]</button>
-                                            <button onClick={() => deletePost(p.slug)} class="text-red-400 font-mono text-[10px] uppercase hover:underline">[ DELETE ]</button>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </>
-                    ) : (
-                        <PostEditor
-                            post={editingPost || { slug: "", title: "", category: "Software", date: new Date().toISOString().split('T')[0], excerpt: "", body: "" }}
-                            onSave={savePost}
-                            onCancel={() => { setEditingPost(null); setIsNewPost(false); }}
-                        />
-                    )}
-                </div>
+                <BlogManager onPostChange={fetchData} />
             )}
 
             {activeTab === "bulk_blog" && (
@@ -1066,6 +1033,10 @@ function EnterpriseManager({ assets, onRefresh }: { assets: any; onRefresh: () =
         founder_photo_url: '/arjun-portrait.png',
         whatsapp_number: '+91 9846547132',
         whatsapp_message: 'hi kinbo , can you help me',
+        social_linkedin: '',
+        social_instagram: '',
+        social_x: '',
+        social_github: '',
     };
     const [localAssets, setLocalAssets] = useState({ ...defaultHero, ...assets });
     const [saving, setSaving] = useState(false);
@@ -1151,6 +1122,17 @@ function EnterpriseManager({ assets, onRefresh }: { assets: any; onRefresh: () =
                     <div class="grid md:grid-cols-2 gap-8">
                         <Input label="WhatsApp Number (e.g. +91 9846547132)" value={localAssets.whatsapp_number} onChange={(v: string) => setLocalAssets({ ...localAssets, whatsapp_number: v })} />
                         <Input label="Preloaded Message" value={localAssets.whatsapp_message} onChange={(v: string) => setLocalAssets({ ...localAssets, whatsapp_message: v })} />
+                    </div>
+                </div>
+
+                {/* SOCIAL LINKS CONFIG */}
+                <div class="bg-charcoal-light/5 p-6 rounded-2xl border border-charcoal-light/20 space-y-6">
+                    <h3 class="font-sans text-xs uppercase tracking-[0.2em] text-[#FF5A52]">Social Media Links (Footer)</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <Input label="LinkedIn URL" value={localAssets.social_linkedin} onChange={(v: string) => setLocalAssets({ ...localAssets, social_linkedin: v })} />
+                        <Input label="Instagram URL" value={localAssets.social_instagram} onChange={(v: string) => setLocalAssets({ ...localAssets, social_instagram: v })} />
+                        <Input label="X (Twitter) URL" value={localAssets.social_x} onChange={(v: string) => setLocalAssets({ ...localAssets, social_x: v })} />
+                        <Input label="GitHub URL" value={localAssets.social_github} onChange={(v: string) => setLocalAssets({ ...localAssets, social_github: v })} />
                     </div>
                 </div>
 

@@ -5,16 +5,25 @@ import WorksFilter from "../components/WorksFilter";
 ---
 
 <Layout title="Works - Kinbo" description="Selected software engineering and product works by Kinbo Technologies.">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" slot="head" />
-  
   <div class="ks-page">
     <!-- HERO -->
-    <div class="sub-hero">
-      <div class="sub-crumb hero-anim">
-        HOME <span class="sep">/</span> <span style="color: var(--ks-teal);">WORKS</span>
+    <div class="sub-hero sub-hero-bg">
+      <img
+        src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=80"
+        alt=""
+        aria-hidden="true"
+        class="sub-hero-img"
+        loading="eager"
+        decoding="async"
+      />
+      <div class="sub-hero-scrim" aria-hidden="true"></div>
+      <div class="sub-hero-content">
+        <div class="sub-crumb hero-anim">
+          <a href="/" style="color: inherit; text-decoration: none;">HOME</a> <span class="sep">/</span> <span style="color: var(--ks-signal-text);">WORKS</span>
+        </div>
+        <h1 class="sub-h hero-anim">Selected<br><span class="accent-signal">Works.</span></h1>
+        <p class="sub-tagline hero-anim">A curated collection of intelligent applications, scalable systems, and experimental interfaces engineered by Kinbo.</p>
       </div>
-      <h1 class="sub-h hero-anim">Selected<br><span class="accent-teal">Works.</span></h1>
-      <p class="sub-tagline hero-anim">A curated collection of intelligent applications, scalable systems, and experimental interfaces engineered by Kinbo.</p>
     </div>
 
     <!-- CONTENT WRAPPER -->
@@ -26,21 +35,22 @@ import WorksFilter from "../components/WorksFilter";
 
 <style>
   .ks-page {
-    --ks-bg: #0a0a0c;
-    --ks-surface: #0f1117;
-    --ks-border: rgba(255, 255, 255, 0.07);
-    --ks-text-primary: #f0f0ec;
-    --ks-text-muted: rgba(240, 240, 236, 0.40);
-    --ks-text-faint: rgba(240, 240, 236, 0.6);
-    --ks-label: rgba(240, 240, 236, 0.7);
-    --ks-teal: #2dd4bf;
+    --ks-bg: #050505;
+    --ks-surface: #111111;
+    --ks-border: rgba(244, 243, 239, 0.14);
+    --ks-text-primary: #F4F3EF;
+    --ks-text-muted: rgba(244, 243, 239, 0.72);
+    --ks-text-faint: rgba(244, 243, 239, 0.6);
+    --ks-label: rgba(244, 243, 239, 0.7);
+    --ks-signal: #D9261C;
+    --ks-signal-text: #FF5A52;
 
     background: var(--ks-bg);
     min-height: 100vh;
     max-width: 1200px;
     margin: 0 auto;
     margin-top: 72px;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif);
   }
 
   /* SUB HERO */
@@ -48,9 +58,40 @@ import WorksFilter from "../components/WorksFilter";
     padding: 48px 28px 44px;
     border-bottom: 0.5px solid var(--ks-border);
   }
+  .sub-hero-bg {
+    position: relative;
+    overflow: hidden;
+    min-height: 290px;
+    display: flex;
+    align-items: flex-end;
+    padding: 56px 36px 48px;
+    border: 1px solid var(--ks-border);
+    border-radius: 8px;
+    margin: 0 28px;
+  }
+  .sub-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.60;
+    pointer-events: none;
+  }
+  .sub-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, rgba(5, 5, 5, 0.90) 28%, rgba(5, 5, 5, 0.68) 65%, rgba(5, 5, 5, 0.38) 100%);
+    pointer-events: none;
+  }
+  .sub-hero-content {
+    position: relative;
+    z-index: 1;
+  }
   .sub-crumb {
-    font-size: 10px;
-    letter-spacing: 0.16em;
+    font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 11px;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ks-text-faint);
     margin-bottom: 24px;
@@ -58,17 +99,17 @@ import WorksFilter from "../components/WorksFilter";
     gap: 8px;
     align-items: center;
   }
-  .sub-crumb .sep { color: rgba(240,240,236,0.12); }
+  .sub-crumb .sep { color: rgba(244, 243, 239, 0.25); }
   .sub-h {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif);
     font-size: clamp(36px, 5.5vw, 58px);
-    font-weight: 800;
-    line-height: 0.94;
-    letter-spacing: -1.5px;
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
     color: var(--ks-text-primary);
     margin: 0;
   }
-  .sub-h .accent-teal { color: var(--ks-teal); }
+  .sub-h .accent-signal { color: var(--ks-signal); }
   .sub-tagline {
     font-size: 14px;
     color: var(--ks-text-muted);

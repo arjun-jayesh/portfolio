@@ -41,20 +41,20 @@ function ClicksImpressionsChart({ data }: { data: any[] }) {
     <div class="relative w-full h-full">
       <div class="flex justify-end gap-4 mb-4 text-[10px] font-mono tracking-wider">
         <div class="flex items-center gap-1.5">
-          <span class="w-3 h-1.5 rounded bg-[#D9261C] inline-block"></span>
-          <span class="text-offwhite/85">CLICKS</span>
+          <span class="w-3 h-1.5 bg-[#D9261C] inline-block"></span>
+          <span class="text-[#F4F3EF]/85">CLICKS</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <span class="w-3 h-0.5 border-b border-dashed border-purple-400 inline-block"></span>
-          <span class="text-offwhite/85">IMPRESSIONS</span>
+          <span class="w-3 h-0.5 border-b border-dashed border-[#F4F3EF] inline-block"></span>
+          <span class="text-[#F4F3EF]/85">IMPRESSIONS</span>
         </div>
       </div>
 
       <svg viewBox={`0 0 ${width} ${height}`} class="w-full h-auto overflow-visible select-none">
         <defs>
           <linearGradient id="gscClicksGradient" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.25" />
-            <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.0" />
+            <stop offset="0%" stop-color="#D9261C" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#D9261C" stop-opacity="0.0" />
           </linearGradient>
         </defs>
 
@@ -64,14 +64,14 @@ function ClicksImpressionsChart({ data }: { data: any[] }) {
           const clickVal = Math.round(maxClicks - ratio * maxClicks);
           const impVal = Math.round(maxImpressions - ratio * maxImpressions);
           return (
-            <g key={ratio} class="opacity-15">
-              <line x1={paddingLeft} y1={y} x2={width - paddingRight} y2={y} stroke="rgba(255,255,255,0.2)" stroke-dasharray="3 3" />
+            <g key={ratio} class="opacity-35">
+              <line x1={paddingLeft} y1={y} x2={width - paddingRight} y2={y} stroke="#2B2B2B" stroke-dasharray="3 3" />
               {/* Left Y Axis (Clicks) */}
-              <text x={paddingLeft - 8} y={y + 3} fill="#2dd4bf" font-size="8" text-anchor="end" font-family="monospace">
+              <text x={paddingLeft - 8} y={y + 3} fill="#D9261C" font-size="8" text-anchor="end" font-family="monospace">
                 {clickVal}
               </text>
               {/* Right Y Axis (Impressions) */}
-              <text x={width - paddingRight + 8} y={y + 3} fill="#a78bfa" font-size="8" text-anchor="start" font-family="monospace">
+              <text x={width - paddingRight + 8} y={y + 3} fill="#F4F3EF" font-size="8" text-anchor="start" font-family="monospace">
                 {impVal}
               </text>
             </g>
@@ -84,7 +84,7 @@ function ClicksImpressionsChart({ data }: { data: any[] }) {
           const x = paddingLeft + (index / (data.length - 1)) * chartWidth;
           const dateStr = d.date ? d.date.substring(5) : '';
           return (
-            <text key={i} x={x} y={height - 8} fill="rgba(255,255,255,0.4)" font-size="8" text-anchor="middle" font-family="monospace" class="opacity-80">
+            <text key={i} x={x} y={height - 8} fill="#8A8985" font-size="8" text-anchor="middle" font-family="monospace">
               {dateStr}
             </text>
           );
@@ -92,8 +92,8 @@ function ClicksImpressionsChart({ data }: { data: any[] }) {
 
         {/* Areas & Lines */}
         {clickArea && <path d={clickArea} fill="url(#gscClicksGradient)" />}
-        {clickLine && <path d={clickLine} fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" />}
-        {impressionLine && <path d={impressionLine} fill="none" stroke="#a78bfa" stroke-dasharray="3 3" stroke-width="1.5" stroke-linecap="round" />}
+        {clickLine && <path d={clickLine} fill="none" stroke="#D9261C" stroke-width="1.5" stroke-linecap="square" />}
+        {impressionLine && <path d={impressionLine} fill="none" stroke="#F4F3EF" stroke-dasharray="3 3" stroke-width="1.5" stroke-linecap="square" />}
 
         {/* Vertical Highlight Line */}
         {hoverIdx !== null && (
