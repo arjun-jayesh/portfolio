@@ -31,19 +31,19 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: #E7E5DF;
+      background: var(--bg);
       color: var(--ink);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
 
     .app-shell {
-      max-width: 480px;
+      width: 100%;
+      max-width: 1220px;
       min-height: 100dvh;
       margin: 0 auto;
       background: var(--bg);
       padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + 28px);
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
     }
 
     /* Sticky App Bar */
@@ -58,6 +58,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
@@ -67,6 +68,7 @@
       gap: 10px;
       text-decoration: none;
       color: inherit;
+      flex-shrink: 0;
     }
 
     .brand-mark {
@@ -80,38 +82,97 @@
     .brand-name { font-weight: 800; font-size: 15px; letter-spacing: 0.4px; }
     .brand-sub { font-size: 10.5px; color: #B8B8B8; }
 
+    .top-nav {
+      display: none;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .top-nav a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .top-nav a:hover { color: #FFFFFF; }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-call-pill {
+      display: none;
+      background: var(--red);
+      color: #FFFFFF;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .top-call-pill:hover { background: var(--red-dark); }
+
     .inst-pill {
       background: rgba(255, 255, 255, 0.1);
       color: #FFFFFF;
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 999px;
-      padding: 6px 11px;
+      padding: 6px 12px;
       font-size: 11.5px;
       font-weight: 600;
-      max-width: 175px;
+      max-width: 190px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       cursor: pointer;
     }
 
-    /* Hero Square Auto-Carousel (3x3 Grid Slicer) */
-    .hero { padding: 16px 16px 12px; }
+    /* Hero Section */
+    .hero { padding: 16px 16px 14px; }
+
+    .hero-head {
+      margin-bottom: 14px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
 
     .hero h1 {
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: -0.5px;
-      line-height: 1.18;
-      margin-bottom: 5px;
+      line-height: 1.15;
+      margin-bottom: 6px;
     }
 
     .hero h1 span { color: var(--red); }
 
     .hero-sub {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--muted);
-      margin-bottom: 12px;
+      max-width: 680px;
+    }
+
+    /* Showcase Grid: Mobile stacks Carousel then Overview; PC side-by-side 16:9 + 1:1 */
+    .hero-showcase {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: stretch;
     }
 
     .carousel-card {
@@ -120,6 +181,8 @@
       border-radius: var(--radius);
       border: 1px solid var(--border);
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
     .carousel-bar {
@@ -150,7 +213,7 @@
       background: var(--bg);
       color: var(--ink);
       border-radius: 6px;
-      padding: 3px 7px;
+      padding: 3px 8px;
       font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
@@ -262,6 +325,57 @@
 
     .dot.active { width: 20px; background: var(--red); }
 
+    /* Overview Card */
+    .overview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .overview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .zoom-hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .overview-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+
+    .overview-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .overview-frame:hover img { transform: scale(1.02); }
+
     /* Missing Image Helper */
     .missing-img {
       position: absolute;
@@ -286,14 +400,14 @@
       font-size: 11.5px;
     }
 
-    /* Full Set Overview Photo (directly under Hero) */
+    /* Sections & Cards */
     .section { padding: 0 16px 14px; }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px;
+      padding: 16px;
     }
 
     .section-kicker {
@@ -306,27 +420,10 @@
     }
 
     .section-title {
-      font-size: 17.5px;
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.3px;
       margin-bottom: 10px;
-    }
-
-    .overview-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-    }
-
-    .overview-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
     }
 
     /* Rust-Resistant Quality Chips */
@@ -334,30 +431,67 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      padding: 0 16px 14px;
     }
 
     .trust-chip {
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 6px;
+      padding: 10px 8px;
       text-align: center;
     }
 
-    .trust-chip strong { display: block; font-size: 11.5px; font-weight: 800; }
+    .trust-chip strong { display: block; font-size: 12px; font-weight: 800; }
     .trust-chip span { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
 
-    /* Live College Branding Studio on Blank Case Top */
+    /* All 9 Components Visual Grid (PC Image-Rich Strip) */
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .comp-tile {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .comp-tile:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .comp-tile.active { border-color: var(--red); box-shadow: 0 0 0 1px var(--red); }
+
+    .comp-tile-label {
+      padding: 7px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      border-top: 1px solid var(--border);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Live College Branding Studio on Blank Case Top (16:9 native aspect) */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
     .case-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 9;
       border-radius: 12px;
       overflow: hidden;
       background: #1A1A1A;
       border: 1px solid var(--border);
-      margin-bottom: 12px;
+      cursor: zoom-in;
     }
 
     .case-stage > img {
@@ -376,20 +510,20 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      max-width: 78%;
+      max-width: 72%;
       text-align: center;
       pointer-events: none;
       transition: top 0.2s ease, transform 0.2s ease;
     }
 
-    /* Position presets tailored for blank case top surface */
-    .brand-imprint.pos-top { top: 28%; }
-    .brand-imprint.pos-center { top: 44%; }
-    .brand-imprint.pos-lower { top: 60%; }
+    /* Position presets tailored for 16:9 black carrying case pouch face */
+    .brand-imprint.pos-top { top: 36%; }
+    .brand-imprint.pos-center { top: 50%; }
+    .brand-imprint.pos-lower { top: 65%; }
 
     .brand-imprint img {
-      max-height: 54px;
-      max-width: 130px;
+      max-height: 58px;
+      max-width: 140px;
       object-fit: contain;
       display: none;
       filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
@@ -402,9 +536,9 @@
     .brand-imprint.finish-original img { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45)); }
 
     .imprint-name {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
       color: #FFFFFF;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
@@ -414,15 +548,30 @@
     .brand-imprint.finish-silver .imprint-name { color: #DDE0E5; }
 
     .imprint-sub {
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.9px;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.85);
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
     }
 
-    .control-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .studio-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .control-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .control-row { display: flex; gap: 6px; }
 
     .upload-btn {
       width: 100%;
@@ -441,8 +590,8 @@
 
     .pill-btn {
       flex: 1;
-      padding: 8px 6px;
-      font-size: 11.5px;
+      padding: 9px 8px;
+      font-size: 12px;
       font-weight: 700;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -457,7 +606,14 @@
       border-color: var(--ink);
     }
 
-    /* Quantity & Pricing */
+    /* Pricing & Order 2-Column PC Layout */
+    .commerce-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
     .qty-chips {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -466,7 +622,7 @@
     }
 
     .qty-chip {
-      padding: 9px 4px;
+      padding: 10px 4px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -502,10 +658,10 @@
       background: #111111;
       color: #FFFFFF;
       border-radius: 12px;
-      padding: 14px;
+      padding: 16px;
     }
 
-    .price-main { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; }
+    .price-main { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; }
     .price-main span { font-size: 13px; font-weight: 500; color: #CCCCCC; }
     .price-meta { font-size: 12.5px; color: #D8D8D8; margin-top: 4px; }
 
@@ -527,11 +683,11 @@
 
     .field input {
       width: 100%;
-      padding: 12px 13px;
+      padding: 11px 13px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
       background: var(--bg);
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--ink);
       outline: none;
     }
@@ -541,8 +697,15 @@
 
     .form-hint { font-size: 11.5px; color: var(--muted); }
 
+    .desktop-order-actions {
+      display: none;
+      grid-template-columns: 1.2fr 0.9fr 1.1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
     .direct-call-bar {
-      margin-top: 10px;
+      margin-top: 12px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
       display: flex;
@@ -562,7 +725,7 @@
 
     .footer-note {
       text-align: center;
-      padding: 6px 16px 12px;
+      padding: 10px 16px 14px;
       font-size: 12px;
       color: var(--muted);
       display: flex;
@@ -572,7 +735,7 @@
     }
 
     .footer-wordmark {
-      height: 22px;
+      height: 24px;
       width: auto;
       display: block;
     }
@@ -580,14 +743,14 @@
     .footer-note strong { color: var(--ink); }
     .footer-note a { color: var(--ink); font-weight: 600; text-decoration: none; }
 
-    /* Always-On Floating Order Dock */
+    /* Always-On Floating Order Dock (Mobile & Tablet) */
     .order-dock {
       position: fixed;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
       background: rgba(17, 17, 17, 0.97);
       backdrop-filter: blur(12px);
       padding: 8px 14px calc(10px + env(safe-area-inset-bottom));
@@ -610,7 +773,7 @@
     .dock-btn {
       border: none;
       border-radius: 12px;
-      padding: 13px 8px;
+      padding: 13px 10px;
       font-size: 13.5px;
       font-weight: 800;
       color: #FFFFFF;
@@ -623,13 +786,13 @@
     }
 
     .dock-btn.wa { background: var(--wa); }
-    .dock-btn.wa:active { background: var(--wa-dark); }
+    .dock-btn.wa:hover, .dock-btn.wa:active { background: var(--wa-dark); }
     .dock-btn.call { background: var(--call); border: 1px solid rgba(255, 255, 255, 0.18); }
-    .dock-btn.call:active { background: var(--call-dark); }
+    .dock-btn.call:hover, .dock-btn.call:active { background: var(--call-dark); }
     .dock-btn.mail { background: var(--red); }
-    .dock-btn.mail:active { background: var(--red-dark); }
+    .dock-btn.mail:hover, .dock-btn.mail:active { background: var(--red-dark); }
 
-    /* Entry Institute Sheet */
+    /* Entry Institute Sheet & Image Lightbox */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -681,9 +844,31 @@
       margin-top: 4px;
     }
 
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.9);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.hidden { display: none; }
+
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #FFFFFF;
+    }
+
     .toast {
       position: fixed;
-      top: 62px;
+      top: 66px;
       left: 50%;
       transform: translateX(-50%);
       background: #111111;
@@ -692,7 +877,7 @@
       border-radius: 10px;
       font-size: 12.5px;
       font-weight: 600;
-      z-index: 90;
+      z-index: 130;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
       opacity: 0;
       pointer-events: none;
@@ -702,6 +887,71 @@
     }
 
     .toast.show { opacity: 1; }
+
+    /* ================= PC / WIDESCREEN DESKTOP LAYOUT (>= 900px) ================= */
+    @media (min-width: 900px) {
+      .app-shell {
+        padding-bottom: 40px;
+      }
+
+      .topbar {
+        padding: 12px 28px;
+        border-radius: 0 0 16px 16px;
+      }
+
+      .top-nav { display: flex; }
+      .top-call-pill { display: inline-flex; align-items: center; }
+
+      .hero { padding: 26px 28px 20px; }
+      .hero h1 { font-size: 38px; letter-spacing: -0.9px; }
+      .hero-sub { font-size: 15px; }
+
+      /* Widescreen 16:9 Exploded Kit + 1:1 Component Spotlight side-by-side */
+      .hero-showcase {
+        grid-template-columns: 7fr 5fr;
+        gap: 18px;
+      }
+
+      /* On PC put the wide 16:9 Overview first on the left, 1:1 Carousel on the right */
+      .overview-card { order: 1; padding: 18px; }
+      .carousel-card { order: 2; }
+
+      .section { padding: 0 28px 20px; }
+      .card { padding: 22px; }
+
+      /* Show all 9 kit components across a single rich PC showcase grid */
+      .component-grid {
+        grid-template-columns: repeat(9, 1fr);
+        gap: 10px;
+      }
+
+      .comp-tile-label {
+        font-size: 10.5px;
+        padding: 6px;
+        text-align: center;
+      }
+
+      /* 16:9 Case Stage + Controls side-by-side */
+      .studio-grid {
+        grid-template-columns: 7fr 5fr;
+        gap: 22px;
+      }
+
+      .imprint-name { font-size: 17px; }
+      .imprint-sub { font-size: 11px; }
+      .brand-imprint img { max-height: 74px; max-width: 170px; }
+
+      /* Pricing & Order Form side-by-side */
+      .commerce-grid {
+        grid-template-columns: 5fr 7fr;
+        gap: 20px;
+      }
+
+      .desktop-order-actions { display: grid; }
+      .order-dock { display: none; }
+
+      .modal-backdrop { place-items: center; }
+    }
   </style>
 </head>
 <body>
@@ -724,155 +974,211 @@
           <span class="brand-sub">by kinbosoft.com</span>
         </div>
       </a>
-      <button type="button" class="inst-pill" id="editInstBtn">Set Institute</button>
+
+      <nav class="top-nav" aria-label="MedKin sections">
+        <a href="#kitOverview">Full Kit</a>
+        <a href="#componentsGallery">9 Instruments</a>
+        <a href="#brandingSection">Logo Studio</a>
+        <a href="#orderSection">Bulk Order</a>
+      </nav>
+
+      <div class="topbar-right">
+        <a href="tel:+919846547132" class="top-call-pill">Call +91 98465 47132</a>
+        <button type="button" class="inst-pill" id="editInstBtn">Set Institute</button>
+      </div>
     </header>
 
-    <!-- HERO: Auto-Advancing Square Carousel Sliced from 3x3 Grid -->
+    <!-- HERO: Widescreen 16:9 Full Exploded Kit + 1:1 Interactive Carousel -->
     <section class="hero">
-      <h1>9-Piece Orthopedic <span>Goniometer Kit</span></h1>
-      <p class="hero-sub">Custom-branded with your physiotherapy college logo. Inspect every component below.</p>
+      <div class="hero-head">
+        <span class="hero-kicker">MedKin · Institutional Physiotherapy Equipment</span>
+        <h1>9-Piece Orthopedic <span>Goniometer Kit</span></h1>
+        <p class="hero-sub">Rust-resistant stainless steel clinical tools custom-branded with your physiotherapy college logo and department name.</p>
+      </div>
 
-      <div class="carousel-card" id="carouselCard">
-        <div class="carousel-bar">
-          <span>Inside The Kit</span>
-          <div class="carousel-bar-right">
-            <span class="slide-counter" id="slideCounter">1 / 9</span>
-            <button type="button" class="play-toggle" id="playToggle" aria-label="Pause auto-slide">Pause</button>
+      <div class="hero-showcase">
+        <!-- 1:1 Component Carousel (First on Mobile, Right Column on PC) -->
+        <div class="carousel-card" id="carouselCard">
+          <div class="carousel-bar">
+            <span>Inside The Kit</span>
+            <div class="carousel-bar-right">
+              <span class="slide-counter" id="slideCounter">1 / 9</span>
+              <button type="button" class="play-toggle" id="playToggle" aria-label="Pause auto-slide">Pause</button>
+            </div>
+          </div>
+
+          <div class="carousel-stage">
+            <button type="button" class="nav-btn prev" id="prevSlide" aria-label="Previous component">‹</button>
+            <button type="button" class="nav-btn next" id="nextSlide" aria-label="Next component">›</button>
+            <div class="carousel-track" id="carouselTrack"></div>
+          </div>
+
+          <div class="dots" id="carouselDots"></div>
+        </div>
+
+        <!-- 16:9 Complete 9-Piece Overview (Second on Mobile, Primary 7-col Showcase on PC) -->
+        <div class="overview-card" id="kitOverview">
+          <div class="overview-header">
+            <div>
+              <div class="section-kicker" style="margin-bottom: 0;">Complete 9-Piece Exploded View</div>
+              <h2 class="section-title" style="margin-bottom: 0; font-size: 16.5px;">Every Tool &amp; Custom Red-Lined Carrying Case</h2>
+            </div>
+            <button type="button" class="zoom-hint" id="zoomOverviewBtn">Expand Photo</button>
+          </div>
+
+          <div class="overview-frame" id="overviewFrame">
+            <img id="overviewImg" src="/medkin/images/full-set-overview.jpg" alt="Complete MedKin 9-piece goniometer kit overview" fetchpriority="high" decoding="async" />
+          </div>
+
+          <div class="trust-strip">
+            <div class="trust-chip">
+              <strong>Rust-Resistant</strong>
+              <span>Stainless Steel</span>
+            </div>
+            <div class="trust-chip">
+              <strong>College Logo</strong>
+              <span>Case Branding</span>
+            </div>
+            <div class="trust-chip">
+              <strong>9-in-1 Kit</strong>
+              <span>Zip Carrying Case</span>
+            </div>
           </div>
         </div>
-
-        <div class="carousel-stage">
-          <button type="button" class="nav-btn prev" id="prevSlide" aria-label="Previous component">‹</button>
-          <button type="button" class="nav-btn next" id="nextSlide" aria-label="Next component">›</button>
-          <div class="carousel-track" id="carouselTrack"></div>
-        </div>
-
-        <div class="dots" id="carouselDots"></div>
       </div>
     </section>
 
-    <!-- Complete Set Overview Directly Under Hero -->
-    <section class="section">
-      <div class="card" style="padding: 12px;">
-        <div class="section-kicker" style="padding: 2px 4px;">Complete 9-Piece Set</div>
-        <div class="overview-frame">
-          <img id="overviewImg" src="/medkin/images/full-set-overview.jpg" alt="Complete MedKin 9-piece goniometer kit overview" />
-        </div>
+    <!-- All 9 Components Visual Strip -->
+    <section class="section" id="componentsGallery">
+      <div class="card">
+        <div class="section-kicker">Inspect Every Instrument</div>
+        <h2 class="section-title">All 9 Clinical Components Included</h2>
+        <div class="component-grid" id="componentGrid"></div>
       </div>
     </section>
 
-    <!-- Rust-Resistant Trust Strip -->
-    <section class="trust-strip">
-      <div class="trust-chip">
-        <strong>Rust-Resistant</strong>
-        <span>Stainless Steel</span>
-      </div>
-      <div class="trust-chip">
-        <strong>College Logo</strong>
-        <span>Case Branding</span>
-      </div>
-      <div class="trust-chip">
-        <strong>9-in-1 Kit</strong>
-        <span>Zip Carrying Case</span>
-      </div>
-    </section>
-
-    <!-- Live College Branding Preview on Blank Carrying Case -->
+    <!-- Live College Branding Preview on 16:9 Blank Carrying Case -->
     <section class="section" id="brandingSection">
       <div class="card">
-        <div class="section-kicker">Live Case Preview</div>
-        <h2 class="section-title">Preview Your College Logo &amp; Name</h2>
+        <div class="section-kicker">Live Case Branding Studio</div>
+        <h2 class="section-title">Preview Your College Logo &amp; Name on the Carrying Case</h2>
 
-        <div class="case-stage" id="caseStage">
-          <img id="caseBlankImg" src="/medkin/images/case-blank.jpg" alt="Blank goniometer carrying case for college branding" />
-          <div class="brand-imprint pos-center finish-white" id="brandImprint">
-            <img id="overlayLogoImg" alt="Uploaded college logo" />
-            <div class="imprint-name" id="overlayInstName">YOUR COLLEGE NAME</div>
-            <div class="imprint-sub">Department of Physiotherapy</div>
+        <div class="studio-grid">
+          <div class="case-stage" id="caseStage">
+            <img id="caseBlankImg" src="/medkin/images/case-blank.jpg" alt="Blank goniometer carrying case for college branding" decoding="async" />
+            <div class="brand-imprint pos-center finish-original" id="brandImprint">
+              <img id="overlayLogoImg" alt="Uploaded college logo" />
+              <div class="imprint-name" id="overlayInstName">YOUR COLLEGE NAME</div>
+              <div class="imprint-sub">Department of Physiotherapy</div>
+            </div>
+          </div>
+
+          <div class="studio-controls">
+            <div class="field" style="margin-bottom: 2px;">
+              <label for="studioInstInput">College / Institute Name</label>
+              <input type="text" id="studioInstInput" placeholder="e.g. Saveetha College of Physiotherapy" />
+            </div>
+
+            <div>
+              <div class="control-label">College Logo</div>
+              <label class="upload-btn" for="logoUpload">
+                <span>Upload College Logo (PNG / JPG)</span>
+                <input type="file" id="logoUpload" accept="image/*" hidden />
+              </label>
+            </div>
+
+            <div>
+              <div class="control-label">Print Finish</div>
+              <div class="control-row" role="group" aria-label="Print finish">
+                <button type="button" class="pill-btn" data-finish="white">White Print</button>
+                <button type="button" class="pill-btn" data-finish="silver">Silver Foil</button>
+                <button type="button" class="pill-btn active" data-finish="original">Full Color</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="control-label">Placement</div>
+              <div class="control-row" role="group" aria-label="Vertical placement">
+                <button type="button" class="pill-btn" data-pos="top">Top</button>
+                <button type="button" class="pill-btn active" data-pos="center">Center</button>
+                <button type="button" class="pill-btn" data-pos="lower">Lower</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="control-label">Logo Size</div>
+              <div class="control-row" role="group" aria-label="Logo size">
+                <button type="button" class="pill-btn" data-scale="0.82">Small</button>
+                <button type="button" class="pill-btn active" data-scale="1">Medium</button>
+                <button type="button" class="pill-btn" data-scale="1.18">Large</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Batch Pricing + 3-Field Institutional Order Form -->
+    <section class="section" id="orderSection">
+      <div class="commerce-grid">
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="section-kicker">Institutional Batch Pricing</div>
+            <h2 class="section-title">Select Sets Required</h2>
+
+            <div class="qty-chips">
+              <button type="button" class="qty-chip" data-qty="50">50</button>
+              <button type="button" class="qty-chip active" data-qty="100">100</button>
+              <button type="button" class="qty-chip" data-qty="150">150</button>
+              <button type="button" class="qty-chip" data-qty="200">200</button>
+            </div>
+
+            <div class="qty-input-row">
+              <label for="qtyInput">Exact Quantity:</label>
+              <input type="number" id="qtyInput" min="1" max="5000" value="100" inputmode="numeric" />
+            </div>
+          </div>
+
+          <div class="price-box">
+            <div class="price-main" id="priceMain">₹900 – ₹950 <span>/ set</span></div>
+            <div class="price-meta" id="priceMeta">Negotiable for 100+ sets · Custom college logo branding included</div>
+            <div class="price-badge" id="priceBadge">100+ Institutional Batch Tier</div>
           </div>
         </div>
 
-        <div class="control-row">
-          <label class="upload-btn" for="logoUpload">
-            <span>Upload College Logo (PNG / JPG)</span>
-            <input type="file" id="logoUpload" accept="image/*" hidden />
-          </label>
-        </div>
+        <div class="card">
+          <div class="section-kicker">Direct Order Desk</div>
+          <h2 class="section-title">Place Institutional Request</h2>
 
-        <div class="control-row" role="group" aria-label="Print finish">
-          <button type="button" class="pill-btn active" data-finish="white">White Print</button>
-          <button type="button" class="pill-btn" data-finish="silver">Silver Foil</button>
-          <button type="button" class="pill-btn" data-finish="original">Full Color</button>
-        </div>
+          <div class="field">
+            <label for="inchargeName">Incharge Name *</label>
+            <input type="text" id="inchargeName" placeholder="e.g. Dr. Senthil Nathan" autocomplete="name" />
+          </div>
 
-        <div class="control-row" role="group" aria-label="Vertical placement">
-          <button type="button" class="pill-btn" data-pos="top">Top</button>
-          <button type="button" class="pill-btn active" data-pos="center">Center</button>
-          <button type="button" class="pill-btn" data-pos="lower">Lower</button>
-        </div>
+          <div class="field">
+            <label for="instituteName">Institute Name *</label>
+            <input type="text" id="instituteName" placeholder="e.g. SRM College of Physiotherapy" autocomplete="organization" />
+          </div>
 
-        <div class="control-row" style="margin-bottom: 0;" role="group" aria-label="Logo size">
-          <button type="button" class="pill-btn" data-scale="0.82">Small</button>
-          <button type="button" class="pill-btn active" data-scale="1">Medium</button>
-          <button type="button" class="pill-btn" data-scale="1.18">Large</button>
-        </div>
-      </div>
-    </section>
+          <div class="field" style="margin-bottom: 6px;">
+            <label for="contactInfo">Email or Phone Number *</label>
+            <input type="text" id="contactInfo" placeholder="e.g. dean@college.edu.in or +91 98..." />
+          </div>
 
-    <!-- Batch Quantity & Pricing -->
-    <section class="section">
-      <div class="card">
-        <div class="section-kicker">Institutional Batch Pricing</div>
-        <h2 class="section-title">Select Sets Required</h2>
+          <p class="form-hint" id="logoAttachNote">
+            Fill the 3 fields above, then click WhatsApp, Call, or Email to send your order request directly to Arjun.
+          </p>
 
-        <div class="qty-chips">
-          <button type="button" class="qty-chip" data-qty="50">50</button>
-          <button type="button" class="qty-chip active" data-qty="100">100</button>
-          <button type="button" class="qty-chip" data-qty="150">150</button>
-          <button type="button" class="qty-chip" data-qty="200">200</button>
-        </div>
+          <div class="desktop-order-actions">
+            <button type="button" class="dock-btn wa" id="waDesktopBtn">WhatsApp Order</button>
+            <a class="dock-btn call" href="tel:+919846547132">Call Now</a>
+            <button type="button" class="dock-btn mail" id="emailDesktopBtn">Email Order</button>
+          </div>
 
-        <div class="qty-input-row">
-          <label for="qtyInput">Exact Quantity:</label>
-          <input type="number" id="qtyInput" min="1" max="5000" value="100" inputmode="numeric" />
-        </div>
-
-        <div class="price-box">
-          <div class="price-main" id="priceMain">₹900 – ₹950 <span>/ set</span></div>
-          <div class="price-meta" id="priceMeta">Negotiable for 100+ sets · Custom college logo branding included</div>
-          <div class="price-badge" id="priceBadge">100+ Institutional Batch Tier</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3-Field Quick Order Form -->
-    <section class="section" id="orderSection">
-      <div class="card">
-        <div class="section-kicker">Direct Order Desk</div>
-        <h2 class="section-title">Place Institutional Request</h2>
-
-        <div class="field">
-          <label for="inchargeName">Incharge Name *</label>
-          <input type="text" id="inchargeName" placeholder="e.g. Dr. Senthil Nathan" autocomplete="name" />
-        </div>
-
-        <div class="field">
-          <label for="instituteName">Institute Name *</label>
-          <input type="text" id="instituteName" placeholder="e.g. SRM College of Physiotherapy" autocomplete="organization" />
-        </div>
-
-        <div class="field" style="margin-bottom: 6px;">
-          <label for="contactInfo">Email or Phone Number *</label>
-          <input type="text" id="contactInfo" placeholder="e.g. dean@college.edu.in or +91 98..." />
-        </div>
-
-        <p class="form-hint" id="logoAttachNote">
-          Fill the 3 fields above, then tap WhatsApp or Email below to send your order request directly to Arjun.
-        </p>
-
-        <div class="direct-call-bar">
-          <span>Prefer a quick call or WhatsApp?</span>
-          <a class="direct-call-link" href="tel:+919846547132">+91 98465 47132</a>
+          <div class="direct-call-bar">
+            <span>Direct Call / WhatsApp Helpline:</span>
+            <a class="direct-call-link" href="tel:+919846547132">+91 98465 47132</a>
+          </div>
         </div>
       </div>
     </section>
@@ -902,7 +1208,7 @@
     </div>
   </div>
 
-  <!-- Always-On Floating Order Dock -->
+  <!-- Always-On Floating Order Dock (Mobile & Tablet) -->
   <div class="order-dock">
     <div class="dock-label">Press to Place Order</div>
     <div class="dock-actions">
@@ -936,6 +1242,11 @@
     </div>
   </div>
 
+  <!-- Lightbox Modal for High-Res PC Inspection -->
+  <div class="lightbox hidden" id="imgLightbox" role="dialog" aria-modal="true" aria-label="Expanded image preview">
+    <img id="lightboxImg" alt="Expanded MedKin preview" />
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -960,11 +1271,12 @@
       { title: "Surgical Skin Marker", note: "Row 3 · Anatomical landmarking" }
     ];
 
+    // Default settings match screenshot: Full Color (original) + Center + Medium (1)
     const state = {
       institute: "",
       logoUploaded: false,
       logoFileName: "",
-      finish: "white",
+      finish: "original",
       pos: "center",
       scale: 1,
       qty: 100,
@@ -997,39 +1309,49 @@
       if (imgEl.complete && imgEl.naturalWidth === 0) showMissing();
     }
 
-    // Build 9 Square Slides from the single 3x3 Grid Image
+    function buildSlicedNode(idx, title) {
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      const tx = -(col * 100 / 3);
+      const ty = -(row * 100 / 3);
+
+      const box = document.createElement("div");
+      box.className = "grid-crop-box";
+      box.innerHTML = `
+        <div class="grid-crop-inner">
+          <img
+            class="grid-crop-img"
+            src="${GRID_IMAGE_SRC}"
+            alt="${title}"
+            decoding="async"
+            style="transform: translate3d(${tx.toFixed(6)}%, ${ty.toFixed(6)}%, 0);"
+          />
+        </div>
+      `;
+      bindMissingFallback(box.querySelector(".grid-crop-img"), GRID_IMAGE_SRC);
+      return box;
+    }
+
+    // Build 9 Square Slides + Interactive 9-Tile Strip from the single 3x3 Grid Image
     function initGridCarousel() {
       const track = $("carouselTrack");
       const dotsWrap = $("carouselDots");
+      const compGrid = $("componentGrid");
 
       GRID_ITEMS.forEach((item, idx) => {
-        const col = idx % 3;
-        const row = Math.floor(idx / 3);
-        const tx = -(col * 100 / 3);
-        const ty = -(row * 100 / 3);
-
         const slide = document.createElement("div");
         slide.className = "slide";
-        slide.innerHTML = `
-          <div class="grid-crop-box">
-            <div class="grid-crop-inner">
-              <img
-                class="grid-crop-img"
-                src="${GRID_IMAGE_SRC}"
-                alt="${item.title}"
-                style="transform: translate3d(${tx.toFixed(6)}%, ${ty.toFixed(6)}%, 0);"
-              />
-            </div>
-          </div>
-          <div class="slide-footer">
-            <div>
-              <div class="slide-name">${idx + 1}. ${item.title}</div>
-              <div class="slide-meta">${item.note}</div>
-            </div>
+        slide.appendChild(buildSlicedNode(idx, item.title));
+
+        const footer = document.createElement("div");
+        footer.className = "slide-footer";
+        footer.innerHTML = `
+          <div>
+            <div class="slide-name">${idx + 1}. ${item.title}</div>
+            <div class="slide-meta">${item.note}</div>
           </div>
         `;
-
-        bindMissingFallback(slide.querySelector(".grid-crop-img"), GRID_IMAGE_SRC);
+        slide.appendChild(footer);
         track.appendChild(slide);
 
         const dot = document.createElement("button");
@@ -1041,6 +1363,21 @@
           restartAutoPlay();
         };
         dotsWrap.appendChild(dot);
+
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "comp-tile" + (idx === 0 ? " active" : "");
+        tile.appendChild(buildSlicedNode(idx, item.title));
+        const label = document.createElement("div");
+        label.className = "comp-tile-label";
+        label.textContent = `${idx + 1}. ${item.title}`;
+        tile.appendChild(label);
+        tile.onclick = () => {
+          goToSlide(idx);
+          restartAutoPlay();
+          $("carouselCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        };
+        compGrid.appendChild(tile);
       });
 
       // Sync UI on manual touch swipe
@@ -1054,7 +1391,6 @@
         }, 60);
       }, { passive: true });
 
-      // Pause while user touches or hovers
       const card = $("carouselCard");
       card.addEventListener("pointerdown", stopAutoPlay, { passive: true });
       card.addEventListener("pointerup", () => { if (state.autoPlay) restartAutoPlay(); }, { passive: true });
@@ -1076,7 +1412,6 @@
         state.autoPlay ? startAutoPlay() : stopAutoPlay();
       };
 
-      // Keep active slide crisp on screen resize / rotation
       window.addEventListener("resize", () => {
         track.scrollTo({ left: state.slideIdx * track.clientWidth, behavior: "auto" });
       });
@@ -1096,6 +1431,9 @@
       $("slideCounter").textContent = `${idx + 1} / ${GRID_ITEMS.length}`;
       Array.from($("carouselDots").children).forEach((d, i) => {
         d.classList.toggle("active", i === idx);
+      });
+      Array.from($("componentGrid").children).forEach((t, i) => {
+        t.classList.toggle("active", i === idx);
       });
     }
 
@@ -1119,12 +1457,13 @@
       if (state.autoPlay) startAutoPlay();
     }
 
-    // Live College Name & Logo Preview
+    // Live College Name & Logo Preview synced across modal, studio & order form
     function setInstitute(name) {
       state.institute = name.trim();
       $("overlayInstName").textContent = state.institute || "YOUR COLLEGE NAME";
       $("editInstBtn").textContent = state.institute || "Set Institute";
       if ($("instituteName").value !== state.institute) $("instituteName").value = state.institute;
+      if ($("studioInstInput").value !== state.institute) $("studioInstInput").value = state.institute;
       if ($("modalInstInput").value !== state.institute) $("modalInstInput").value = state.institute;
     }
 
@@ -1214,6 +1553,26 @@
       };
     }
 
+    function sendWhatsAppOrder() {
+      const order = validateAndBuildOrder();
+      if (!order) return;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(order.body)}`, "_blank", "noopener");
+    }
+
+    function sendEmailOrder() {
+      const order = validateAndBuildOrder();
+      if (!order) return;
+      window.location.href = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent(order.subject)}&body=${encodeURIComponent(order.body)}`;
+    }
+
+    function openLightbox(src, alt) {
+      const lb = $("imgLightbox");
+      const img = $("lightboxImg");
+      img.src = src;
+      img.alt = alt;
+      lb.classList.remove("hidden");
+    }
+
     // Initialize
     initGridCarousel();
     bindMissingFallback($("overviewImg"), "/medkin/images/full-set-overview.jpg");
@@ -1222,6 +1581,7 @@
     $("logoUpload").addEventListener("change", (e) => handleLogoFile(e.target.files[0]));
     $("modalLogoUpload").addEventListener("change", (e) => handleLogoFile(e.target.files[0]));
     $("instituteName").addEventListener("input", (e) => setInstitute(e.target.value));
+    $("studioInstInput").addEventListener("input", (e) => setInstitute(e.target.value));
 
     const imprint = $("brandImprint");
 
@@ -1273,18 +1633,17 @@
       setTimeout(() => $("modalInstInput").focus(), 100);
     };
 
-    // Always-On Dock Buttons
-    $("waOrderBtn").onclick = () => {
-      const order = validateAndBuildOrder();
-      if (!order) return;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(order.body)}`, "_blank", "noopener");
-    };
+    // Lightbox Expand Inspection
+    $("overviewFrame").onclick = () => openLightbox("/medkin/images/full-set-overview.jpg", "MedKin 9-piece kit exploded overview");
+    $("zoomOverviewBtn").onclick = () => openLightbox("/medkin/images/full-set-overview.jpg", "MedKin 9-piece kit exploded overview");
+    $("caseStage").onclick = () => openLightbox("/medkin/images/case-blank.jpg", "MedKin carrying case exterior");
+    $("imgLightbox").onclick = () => $("imgLightbox").classList.add("hidden");
 
-    $("emailOrderBtn").onclick = () => {
-      const order = validateAndBuildOrder();
-      if (!order) return;
-      window.location.href = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent(order.subject)}&body=${encodeURIComponent(order.body)}`;
-    };
+    // Dock & Desktop Order Buttons
+    $("waOrderBtn").onclick = sendWhatsAppOrder;
+    $("waDesktopBtn").onclick = sendWhatsAppOrder;
+    $("emailOrderBtn").onclick = sendEmailOrder;
+    $("emailDesktopBtn").onclick = sendEmailOrder;
   </script>
 </body>
 </html>
