@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MedKin by Kinbosoft — Custom College-Branded Goniometer Kits</title>
+  <meta name="description" content="9-piece rust-resistant stainless-steel orthopedic goniometer kit custom-branded with your physiotherapy college logo. By Kinbosoft (Kinbo Technologies)." />
+  <meta name="theme-color" content="#111111" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #F4F3EF;
+      --surface: #FFFFFF;
+      --ink: #111111;
+      --muted: #5C5B57;
+      --border: #E4E2DB;
+      --red: #D9261C;
+      --red-dark: #B51E15;
+      --wa: #128C7E;
+      --wa-dark: #0E7065;
+      --call: #242422;
+      --call-dark: #111111;
+      --radius: 16px;
+      --dock-h: 82px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: #E7E5DF;
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + 28px);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Sticky App Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(17, 17, 17, 0.96);
+      backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-name { font-weight: 800; font-size: 15px; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 10.5px; color: #B8B8B8; }
+
+    .inst-pill {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      max-width: 175px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    /* Hero Square Auto-Carousel (3x3 Grid Slicer) */
+    .hero { padding: 16px 16px 12px; }
+
+    .hero h1 {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.18;
+      margin-bottom: 5px;
+    }
+
+    .hero h1 span { color: var(--red); }
+
+    .hero-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .carousel-card {
+      position: relative;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .carousel-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .carousel-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slide-counter {
+      color: var(--red);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .play-toggle {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .carousel-stage {
+      position: relative;
+      width: 100%;
+    }
+
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    /* Square 1:1 viewport that crops each cell cleanly from the 3x3 grid */
+    .grid-crop-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    /* 0.9% negative inset trims the thin grey divider lines between grid cells */
+    .grid-crop-inner {
+      position: absolute;
+      inset: -0.9%;
+    }
+
+    .grid-crop-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 300%;
+      height: 300%;
+      max-width: none;
+      object-fit: fill;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .slide-footer {
+      padding: 11px 14px 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+    }
+
+    .slide-name { font-size: 14.5px; font-weight: 800; }
+    .slide-meta { font-size: 11.5px; color: var(--muted); }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      z-index: 6;
+    }
+
+    .nav-btn.prev { left: 10px; }
+    .nav-btn.next { right: 10px; }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px 0 12px;
+      background: var(--surface);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #D5D2C8;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.2s, background 0.2s;
+    }
+
+    .dot.active { width: 20px; background: var(--red); }
+
+    /* Missing Image Helper */
+    .missing-img {
+      position: absolute;
+      inset: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1.5px dashed #C7C4BA;
+      border-radius: 12px;
+      background: #FAF9F6;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding: 16px;
+    }
+
+    .missing-img code {
+      margin-top: 6px;
+      color: var(--red);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+
+    /* Full Set Overview Photo (directly under Hero) */
+    .section { padding: 0 16px 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+    }
+
+    .section-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--red);
+      margin-bottom: 3px;
+    }
+
+    .section-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 10px;
+    }
+
+    .overview-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+    }
+
+    .overview-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Rust-Resistant Quality Chips */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 0 16px 14px;
+    }
+
+    .trust-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .trust-chip strong { display: block; font-size: 11.5px; font-weight: 800; }
+    .trust-chip span { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Live College Branding Studio on Blank Case Top */
+    .case-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1A1A1A;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .case-stage > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-imprint {
+      position: absolute;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(var(--imprint-scale, 1));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      max-width: 78%;
+      text-align: center;
+      pointer-events: none;
+      transition: top 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Position presets tailored for blank case top surface */
+    .brand-imprint.pos-top { top: 28%; }
+    .brand-imprint.pos-center { top: 44%; }
+    .brand-imprint.pos-lower { top: 60%; }
+
+    .brand-imprint img {
+      max-height: 54px;
+      max-width: 130px;
+      object-fit: contain;
+      display: none;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+    }
+
+    .brand-imprint img.has-logo { display: block; }
+
+    .brand-imprint.finish-white img { filter: brightness(0) invert(1) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); }
+    .brand-imprint.finish-silver img { filter: grayscale(1) brightness(1.35) contrast(1.1) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); }
+    .brand-imprint.finish-original img { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45)); }
+
+    .imprint-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+      line-height: 1.2;
+    }
+
+    .brand-imprint.finish-silver .imprint-name { color: #DDE0E5; }
+
+    .imprint-sub {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+    }
+
+    .control-row { display: flex; gap: 6px; margin-bottom: 8px; }
+
+    .upload-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--ink);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn {
+      flex: 1;
+      padding: 8px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    /* Quantity & Pricing */
+    .qty-chips {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .qty-chip {
+      padding: 9px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .qty-chip.active { background: var(--red); color: #FFFFFF; border-color: var(--red); }
+
+    .qty-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .qty-input-row label { font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+    .qty-input-row input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      font-weight: 700;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .price-box {
+      background: #111111;
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .price-main { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; }
+    .price-main span { font-size: 13px; font-weight: 500; color: #CCCCCC; }
+    .price-meta { font-size: 12.5px; color: #D8D8D8; margin-top: 4px; }
+
+    .price-badge {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(217, 38, 28, 0.22);
+      border: 1px solid rgba(217, 38, 28, 0.55);
+      color: #FFACA6;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* 3-Field Quick Order Form */
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+
+    .field input {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field input:focus { border-color: var(--ink); background: #FFFFFF; }
+    .field input.error { border-color: var(--red); background: #FFF6F5; }
+
+    .form-hint { font-size: 11.5px; color: var(--muted); }
+
+    .direct-call-bar {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .direct-call-link {
+      color: var(--ink);
+      font-weight: 800;
+      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 6px 16px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-wordmark {
+      height: 22px;
+      width: auto;
+      display: block;
+    }
+
+    .footer-note strong { color: var(--ink); }
+    .footer-note a { color: var(--ink); font-weight: 600; text-decoration: none; }
+
+    /* Always-On Floating Order Dock */
+    .order-dock {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(17, 17, 17, 0.97);
+      backdrop-filter: blur(12px);
+      padding: 8px 14px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 60;
+    }
+
+    .dock-label {
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #C7C7C7;
+      margin-bottom: 7px;
+    }
+
+    .dock-actions { display: grid; grid-template-columns: 1.2fr 0.9fr 1.1fr; gap: 8px; }
+
+    .dock-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dock-btn.wa { background: var(--wa); }
+    .dock-btn.wa:active { background: var(--wa-dark); }
+    .dock-btn.call { background: var(--call); border: 1px solid rgba(255, 255, 255, 0.18); }
+    .dock-btn.call:active { background: var(--call-dark); }
+    .dock-btn.mail { background: var(--red); }
+    .dock-btn.mail:active { background: var(--red-dark); }
+
+    /* Entry Institute Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: grid;
+      place-items: end center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.hidden { display: none; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 452px;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 20px 18px 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      margin-bottom: env(safe-area-inset-bottom);
+    }
+
+    .modal-sheet h2 { font-size: 19px; font-weight: 800; margin-bottom: 5px; }
+    .modal-sheet p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+    .modal-primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: var(--red);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .modal-skip {
+      width: 100%;
+      padding: 9px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111111;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 90;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Bar with Main Website Kinbosoft 'bo' Logo -->
+    <header class="topbar">
+      <a href="/" class="brand" aria-label="Kinbosoft home">
+        <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Kinbosoft logo">
+          <rect width="120" height="120" rx="22" fill="#181818" stroke="rgba(244,243,239,0.16)" stroke-width="2" />
+          <rect x="20" y="22" width="12" height="68" fill="#F4F3EF" />
+          <circle cx="44" cy="68" r="23" fill="#F4F3EF" />
+          <circle cx="44" cy="68" r="11.5" fill="#181818" />
+          <circle cx="48.2" cy="63.8" r="5" fill="#D9261C" />
+          <circle cx="88" cy="68" r="23" fill="#F4F3EF" />
+          <circle cx="88" cy="68" r="11.5" fill="#181818" />
+          <circle cx="92.2" cy="63.8" r="5" fill="#D9261C" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">MEDKIN</span>
+          <span class="brand-sub">by kinbosoft.com</span>
+        </div>
+      </a>
+      <button type="button" class="inst-pill" id="editInstBtn">Set Institute</button>
+    </header>
+
+    <!-- HERO: Auto-Advancing Square Carousel Sliced from 3x3 Grid -->
+    <section class="hero">
+      <h1>9-Piece Orthopedic <span>Goniometer Kit</span></h1>
+      <p class="hero-sub">Custom-branded with your physiotherapy college logo. Inspect every component below.</p>
+
+      <div class="carousel-card" id="carouselCard">
+        <div class="carousel-bar">
+          <span>Inside The Kit</span>
+          <div class="carousel-bar-right">
+            <span class="slide-counter" id="slideCounter">1 / 9</span>
+            <button type="button" class="play-toggle" id="playToggle" aria-label="Pause auto-slide">Pause</button>
+          </div>
+        </div>
+
+        <div class="carousel-stage">
+          <button type="button" class="nav-btn prev" id="prevSlide" aria-label="Previous component">‹</button>
+          <button type="button" class="nav-btn next" id="nextSlide" aria-label="Next component">›</button>
+          <div class="carousel-track" id="carouselTrack"></div>
+        </div>
+
+        <div class="dots" id="carouselDots"></div>
+      </div>
+    </section>
+
+    <!-- Complete Set Overview Directly Under Hero -->
+    <section class="section">
+      <div class="card" style="padding: 12px;">
+        <div class="section-kicker" style="padding: 2px 4px;">Complete 9-Piece Set</div>
+        <div class="overview-frame">
+          <img id="overviewImg" src="/medkin/images/full-set-overview.jpg" alt="Complete MedKin 9-piece goniometer kit overview" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Rust-Resistant Trust Strip -->
+    <section class="trust-strip">
+      <div class="trust-chip">
+        <strong>Rust-Resistant</strong>
+        <span>Stainless Steel</span>
+      </div>
+      <div class="trust-chip">
+        <strong>College Logo</strong>
+        <span>Case Branding</span>
+      </div>
+      <div class="trust-chip">
+        <strong>9-in-1 Kit</strong>
+        <span>Zip Carrying Case</span>
+      </div>
+    </section>
+
+    <!-- Live College Branding Preview on Blank Carrying Case -->
+    <section class="section" id="brandingSection">
+      <div class="card">
+        <div class="section-kicker">Live Case Preview</div>
+        <h2 class="section-title">Preview Your College Logo &amp; Name</h2>
+
+        <div class="case-stage" id="caseStage">
+          <img id="caseBlankImg" src="/medkin/images/case-blank.jpg" alt="Blank goniometer carrying case for college branding" />
+          <div class="brand-imprint pos-center finish-white" id="brandImprint">
+            <img id="overlayLogoImg" alt="Uploaded college logo" />
+            <div class="imprint-name" id="overlayInstName">YOUR COLLEGE NAME</div>
+            <div class="imprint-sub">Department of Physiotherapy</div>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label class="upload-btn" for="logoUpload">
+            <span>Upload College Logo (PNG / JPG)</span>
+            <input type="file" id="logoUpload" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <div class="control-row" role="group" aria-label="Print finish">
+          <button type="button" class="pill-btn active" data-finish="white">White Print</button>
+          <button type="button" class="pill-btn" data-finish="silver">Silver Foil</button>
+          <button type="button" class="pill-btn" data-finish="original">Full Color</button>
+        </div>
+
+        <div class="control-row" role="group" aria-label="Vertical placement">
+          <button type="button" class="pill-btn" data-pos="top">Top</button>
+          <button type="button" class="pill-btn active" data-pos="center">Center</button>
+          <button type="button" class="pill-btn" data-pos="lower">Lower</button>
+        </div>
+
+        <div class="control-row" style="margin-bottom: 0;" role="group" aria-label="Logo size">
+          <button type="button" class="pill-btn" data-scale="0.82">Small</button>
+          <button type="button" class="pill-btn active" data-scale="1">Medium</button>
+          <button type="button" class="pill-btn" data-scale="1.18">Large</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Batch Quantity & Pricing -->
+    <section class="section">
+      <div class="card">
+        <div class="section-kicker">Institutional Batch Pricing</div>
+        <h2 class="section-title">Select Sets Required</h2>
+
+        <div class="qty-chips">
+          <button type="button" class="qty-chip" data-qty="50">50</button>
+          <button type="button" class="qty-chip active" data-qty="100">100</button>
+          <button type="button" class="qty-chip" data-qty="150">150</button>
+          <button type="button" class="qty-chip" data-qty="200">200</button>
+        </div>
+
+        <div class="qty-input-row">
+          <label for="qtyInput">Exact Quantity:</label>
+          <input type="number" id="qtyInput" min="1" max="5000" value="100" inputmode="numeric" />
+        </div>
+
+        <div class="price-box">
+          <div class="price-main" id="priceMain">₹900 – ₹950 <span>/ set</span></div>
+          <div class="price-meta" id="priceMeta">Negotiable for 100+ sets · Custom college logo branding included</div>
+          <div class="price-badge" id="priceBadge">100+ Institutional Batch Tier</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Field Quick Order Form -->
+    <section class="section" id="orderSection">
+      <div class="card">
+        <div class="section-kicker">Direct Order Desk</div>
+        <h2 class="section-title">Place Institutional Request</h2>
+
+        <div class="field">
+          <label for="inchargeName">Incharge Name *</label>
+          <input type="text" id="inchargeName" placeholder="e.g. Dr. Senthil Nathan" autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="instituteName">Institute Name *</label>
+          <input type="text" id="instituteName" placeholder="e.g. SRM College of Physiotherapy" autocomplete="organization" />
+        </div>
+
+        <div class="field" style="margin-bottom: 6px;">
+          <label for="contactInfo">Email or Phone Number *</label>
+          <input type="text" id="contactInfo" placeholder="e.g. dean@college.edu.in or +91 98..." />
+        </div>
+
+        <p class="form-hint" id="logoAttachNote">
+          Fill the 3 fields above, then tap WhatsApp or Email below to send your order request directly to Arjun.
+        </p>
+
+        <div class="direct-call-bar">
+          <span>Prefer a quick call or WhatsApp?</span>
+          <a class="direct-call-link" href="tel:+919846547132">+91 98465 47132</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      <a href="/" aria-label="Kinbosoft main website">
+        <svg class="footer-wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 46" role="img" aria-label="kinbo wordmark">
+          <path d="M0 4H9.2V24.2L22.2 12.5H33.6L19.6 24.8L34.4 42H22.8L12.6 29.8L9.2 32.8V42H0V4Z" fill="#D9261C"/>
+          <rect x="38.5" y="4" width="9.2" height="6.8" fill="#D9261C"/>
+          <rect x="38.5" y="13.5" width="9.2" height="28.5" fill="#D9261C"/>
+          <path d="M54 13.5H63V17.4C64.9 14.5 68.1 12.8 72.1 12.8C79.4 12.8 83.6 17.3 83.6 25.1V42H74.4V26.4C74.4 22.4 72.4 20.4 69.1 20.4C65.4 20.4 63.2 22.8 63.2 27.1V42H54V13.5Z" fill="#D9261C"/>
+          <rect x="91" y="4" width="9.2" height="38" fill="#111111"/>
+          <circle cx="107.5" cy="27.8" r="14.7" fill="#111111"/>
+          <circle cx="107.5" cy="27.8" r="7.5" fill="#F4F3EF"/>
+          <circle cx="110.2" cy="25.1" r="3.3" fill="#D9261C"/>
+          <circle cx="143.5" cy="27.8" r="14.7" fill="#111111"/>
+          <circle cx="143.5" cy="27.8" r="7.5" fill="#F4F3EF"/>
+          <circle cx="146.2" cy="25.1" r="3.3" fill="#D9261C"/>
+        </svg>
+      </a>
+      <div>
+        <strong>MedKin by Kinbosoft</strong> (Kinbo Technologies) · Chennai
+      </div>
+      <div>
+        <a href="tel:+919846547132">+91 98465 47132</a> · <a href="mailto:arjun@kinbosoft.com">arjun@kinbosoft.com</a> · <a href="https://kinbosoft.com">kinbosoft.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Always-On Floating Order Dock -->
+  <div class="order-dock">
+    <div class="dock-label">Press to Place Order</div>
+    <div class="dock-actions">
+      <button type="button" class="dock-btn wa" id="waOrderBtn">WhatsApp</button>
+      <a class="dock-btn call" href="tel:+919846547132">Call</a>
+      <button type="button" class="dock-btn mail" id="emailOrderBtn">Email Order</button>
+    </div>
+  </div>
+
+  <!-- Entry Welcome Modal -->
+  <div class="modal-backdrop" id="welcomeModal">
+    <div class="modal-sheet">
+      <div class="section-kicker">MedKin · Live Preview</div>
+      <h2>Enter Your Institute Name</h2>
+      <p>See your college name and logo directly on the goniometer carrying case.</p>
+
+      <div class="field">
+        <label for="modalInstInput">Institute / College Name</label>
+        <input type="text" id="modalInstInput" placeholder="e.g. Saveetha College of Physiotherapy" />
+      </div>
+
+      <div class="control-row" style="margin-bottom: 10px;">
+        <label class="upload-btn" for="modalLogoUpload">
+          <span id="modalLogoLabel">+ Optional: Upload College Logo</span>
+          <input type="file" id="modalLogoUpload" accept="image/*" hidden />
+        </label>
+      </div>
+
+      <button type="button" class="modal-primary" id="applyModalBtn">Preview on Goniometer Case</button>
+      <button type="button" class="modal-skip" id="skipModalBtn">Skip for now</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ============== KINBOSOFT MEDKIN CONFIG ==============
+    const WHATSAPP_NUMBER = "919846547132";
+    const ORDER_EMAIL = "arjun@kinbosoft.com";
+    const AUTO_SLIDE_MS = 2800;
+    // =====================================================
+
+    const GRID_IMAGE_SRC = "/medkin/images/grid-components.jpg";
+
+    // Row-by-row order matching the 3x3 grid image (Row 1 -> Row 2 -> Row 3)
+    const GRID_ITEMS = [
+      { title: "360° Goniometer", note: "Row 1 · Rust-resistant stainless steel" },
+      { title: "180° Goniometer", note: "Row 1 · Rust-resistant stainless steel" },
+      { title: "120° Goniometer", note: "Row 1 · Small-joint precision scale" },
+      { title: "Tuning Fork", note: "Row 2 · Neurological & sensory testing" },
+      { title: "Taylor Reflex Hammer", note: "Row 2 · Deep tendon reflex check" },
+      { title: "Measuring Tape", note: "Row 2 · Limb girth & length scale" },
+      { title: "Face Mask", note: "Row 3 · Clinical posting protection" },
+      { title: "Nitrile Gloves (1 Pair)", note: "Row 3 · Examination grade" },
+      { title: "Surgical Skin Marker", note: "Row 3 · Anatomical landmarking" }
+    ];
+
+    const state = {
+      institute: "",
+      logoUploaded: false,
+      logoFileName: "",
+      finish: "white",
+      pos: "center",
+      scale: 1,
+      qty: 100,
+      slideIdx: 0,
+      autoPlay: true,
+      timerId: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function bindMissingFallback(imgEl, filePath) {
+      const showMissing = () => {
+        const box = imgEl.closest(".grid-crop-box, .overview-frame, .case-stage");
+        if (!box || box.querySelector(".missing-img")) return;
+        imgEl.style.display = "none";
+        const note = document.createElement("div");
+        note.className = "missing-img";
+        note.innerHTML = `Upload image file to:<code>public${filePath}</code>`;
+        box.appendChild(note);
+      };
+      imgEl.addEventListener("error", showMissing);
+      if (imgEl.complete && imgEl.naturalWidth === 0) showMissing();
+    }
+
+    // Build 9 Square Slides from the single 3x3 Grid Image
+    function initGridCarousel() {
+      const track = $("carouselTrack");
+      const dotsWrap = $("carouselDots");
+
+      GRID_ITEMS.forEach((item, idx) => {
+        const col = idx % 3;
+        const row = Math.floor(idx / 3);
+        const tx = -(col * 100 / 3);
+        const ty = -(row * 100 / 3);
+
+        const slide = document.createElement("div");
+        slide.className = "slide";
+        slide.innerHTML = `
+          <div class="grid-crop-box">
+            <div class="grid-crop-inner">
+              <img
+                class="grid-crop-img"
+                src="${GRID_IMAGE_SRC}"
+                alt="${item.title}"
+                style="transform: translate3d(${tx.toFixed(6)}%, ${ty.toFixed(6)}%, 0);"
+              />
+            </div>
+          </div>
+          <div class="slide-footer">
+            <div>
+              <div class="slide-name">${idx + 1}. ${item.title}</div>
+              <div class="slide-meta">${item.note}</div>
+            </div>
+          </div>
+        `;
+
+        bindMissingFallback(slide.querySelector(".grid-crop-img"), GRID_IMAGE_SRC);
+        track.appendChild(slide);
+
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `Show ${item.title}`);
+        dot.onclick = () => {
+          goToSlide(idx);
+          restartAutoPlay();
+        };
+        dotsWrap.appendChild(dot);
+      });
+
+      // Sync UI on manual touch swipe
+      let scrollTimer = null;
+      track.addEventListener("scroll", () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          if (!track.clientWidth) return;
+          const idx = Math.round(track.scrollLeft / track.clientWidth);
+          if (idx >= 0 && idx < GRID_ITEMS.length) updateSlideUI(idx);
+        }, 60);
+      }, { passive: true });
+
+      // Pause while user touches or hovers
+      const card = $("carouselCard");
+      card.addEventListener("pointerdown", stopAutoPlay, { passive: true });
+      card.addEventListener("pointerup", () => { if (state.autoPlay) restartAutoPlay(); }, { passive: true });
+      card.addEventListener("mouseenter", stopAutoPlay);
+      card.addEventListener("mouseleave", () => { if (state.autoPlay) startAutoPlay(); });
+
+      $("prevSlide").onclick = () => {
+        goToSlide((state.slideIdx - 1 + GRID_ITEMS.length) % GRID_ITEMS.length);
+        restartAutoPlay();
+      };
+      $("nextSlide").onclick = () => {
+        goToSlide((state.slideIdx + 1) % GRID_ITEMS.length);
+        restartAutoPlay();
+      };
+
+      $("playToggle").onclick = () => {
+        state.autoPlay = !state.autoPlay;
+        $("playToggle").textContent = state.autoPlay ? "Pause" : "Play";
+        state.autoPlay ? startAutoPlay() : stopAutoPlay();
+      };
+
+      // Keep active slide crisp on screen resize / rotation
+      window.addEventListener("resize", () => {
+        track.scrollTo({ left: state.slideIdx * track.clientWidth, behavior: "auto" });
+      });
+
+      startAutoPlay();
+    }
+
+    function goToSlide(idx) {
+      const track = $("carouselTrack");
+      if (!track.clientWidth) return;
+      track.scrollTo({ left: idx * track.clientWidth, behavior: "smooth" });
+      updateSlideUI(idx);
+    }
+
+    function updateSlideUI(idx) {
+      state.slideIdx = idx;
+      $("slideCounter").textContent = `${idx + 1} / ${GRID_ITEMS.length}`;
+      Array.from($("carouselDots").children).forEach((d, i) => {
+        d.classList.toggle("active", i === idx);
+      });
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      if (!state.autoPlay) return;
+      state.timerId = setInterval(() => {
+        if (document.hidden) return;
+        goToSlide((state.slideIdx + 1) % GRID_ITEMS.length);
+      }, AUTO_SLIDE_MS);
+    }
+
+    function stopAutoPlay() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function restartAutoPlay() {
+      if (state.autoPlay) startAutoPlay();
+    }
+
+    // Live College Name & Logo Preview
+    function setInstitute(name) {
+      state.institute = name.trim();
+      $("overlayInstName").textContent = state.institute || "YOUR COLLEGE NAME";
+      $("editInstBtn").textContent = state.institute || "Set Institute";
+      if ($("instituteName").value !== state.institute) $("instituteName").value = state.institute;
+      if ($("modalInstInput").value !== state.institute) $("modalInstInput").value = state.institute;
+    }
+
+    function handleLogoFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = $("overlayLogoImg");
+        img.src = e.target.result;
+        img.classList.add("has-logo");
+        state.logoUploaded = true;
+        state.logoFileName = file.name;
+        $("modalLogoLabel").textContent = `Logo Ready: ${file.name}`;
+        $("logoAttachNote").textContent = `Logo preview active (${file.name}). Please attach this logo file in WhatsApp or Email when sending.`;
+        showToast("Logo applied to case preview");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Batch Pricing Logic
+    function updatePricing(rawQty) {
+      const qty = Math.max(1, parseInt(rawQty, 10) || 1);
+      state.qty = qty;
+      $("qtyInput").value = qty;
+
+      document.querySelectorAll(".qty-chip").forEach((c) => {
+        c.classList.toggle("active", parseInt(c.dataset.qty, 10) === qty);
+      });
+
+      if (qty >= 100) {
+        $("priceMain").innerHTML = `₹900 – ₹950 <span>/ set</span>`;
+        $("priceMeta").textContent = `Negotiable for ${qty} sets · Custom college logo branding included`;
+        $("priceBadge").textContent = "100+ Institutional Batch Tier";
+      } else {
+        $("priceMain").innerHTML = `Let's Talk <span>(${qty} sets)</span>`;
+        $("priceMeta").textContent = "Orders below 100 sets are quoted flexibly based on batch size & branding.";
+        $("priceBadge").textContent = "Custom Small-Batch Quote";
+      }
+    }
+
+    // Validate 3-Field Form & Build Order Message
+    function validateAndBuildOrder() {
+      const incharge = $("inchargeName");
+      const institute = $("instituteName");
+      const contact = $("contactInfo");
+
+      [incharge, institute, contact].forEach((el) => el.classList.remove("error"));
+
+      let missing = null;
+      if (!incharge.value.trim()) missing = incharge;
+      else if (!institute.value.trim()) missing = institute;
+      else if (!contact.value.trim()) missing = contact;
+
+      if (missing) {
+        missing.classList.add("error");
+        $("orderSection").scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => missing.focus(), 350);
+        showToast("Please fill Incharge Name, Institute Name & Contact");
+        return null;
+      }
+
+      const tierText = state.qty >= 100
+        ? "₹900–₹950/set (Negotiable, 100+ batch)"
+        : "Below 100 sets (Custom quote to discuss)";
+
+      const logoLine = state.logoUploaded
+        ? `College Logo: ${state.logoFileName} (attaching separately)`
+        : "College Logo: Will share separately";
+
+      return {
+        subject: `MedKin Goniometer Kit Order (${state.qty} Sets) - ${institute.value.trim()}`,
+        body: [
+          "Hello Arjun (Kinbosoft),",
+          "",
+          "We would like to discuss / place an order for MedKin 9-Piece Branded Goniometer Kits:",
+          "",
+          `Incharge Name: ${incharge.value.trim()}`,
+          `Institute Name: ${institute.value.trim()}`,
+          `Contact: ${contact.value.trim()}`,
+          `Sets Required: ${state.qty}`,
+          `Pricing Tier: ${tierText}`,
+          `Print Finish: ${state.finish} (${state.pos})`,
+          logoLine,
+          "",
+          "Please share next steps."
+        ].join("\n")
+      };
+    }
+
+    // Initialize
+    initGridCarousel();
+    bindMissingFallback($("overviewImg"), "/medkin/images/full-set-overview.jpg");
+    bindMissingFallback($("caseBlankImg"), "/medkin/images/case-blank.jpg");
+
+    $("logoUpload").addEventListener("change", (e) => handleLogoFile(e.target.files[0]));
+    $("modalLogoUpload").addEventListener("change", (e) => handleLogoFile(e.target.files[0]));
+    $("instituteName").addEventListener("input", (e) => setInstitute(e.target.value));
+
+    const imprint = $("brandImprint");
+
+    document.querySelectorAll("[data-finish]").forEach((btn) => {
+      btn.onclick = () => {
+        state.finish = btn.dataset.finish;
+        imprint.classList.remove("finish-white", "finish-silver", "finish-original");
+        imprint.classList.add(`finish-${state.finish}`);
+        document.querySelectorAll("[data-finish]").forEach((b) => b.classList.toggle("active", b === btn));
+      };
+    });
+
+    document.querySelectorAll("[data-pos]").forEach((btn) => {
+      btn.onclick = () => {
+        state.pos = btn.dataset.pos;
+        imprint.classList.remove("pos-top", "pos-center", "pos-lower");
+        imprint.classList.add(`pos-${state.pos}`);
+        document.querySelectorAll("[data-pos]").forEach((b) => b.classList.toggle("active", b === btn));
+      };
+    });
+
+    document.querySelectorAll("[data-scale]").forEach((btn) => {
+      btn.onclick = () => {
+        state.scale = parseFloat(btn.dataset.scale);
+        imprint.style.setProperty("--imprint-scale", state.scale);
+        document.querySelectorAll("[data-scale]").forEach((b) => b.classList.toggle("active", b === btn));
+      };
+    });
+
+    document.querySelectorAll(".qty-chip").forEach((chip) => {
+      chip.onclick = () => updatePricing(chip.dataset.qty);
+    });
+
+    $("qtyInput").addEventListener("input", (e) => {
+      if (e.target.value !== "") updatePricing(e.target.value);
+    });
+
+    // Entry Modal Controls
+    const modal = $("welcomeModal");
+    $("applyModalBtn").onclick = () => {
+      const val = $("modalInstInput").value.trim();
+      if (val) setInstitute(val);
+      modal.classList.add("hidden");
+      if (val) $("brandingSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    $("skipModalBtn").onclick = () => modal.classList.add("hidden");
+    $("editInstBtn").onclick = () => {
+      modal.classList.remove("hidden");
+      setTimeout(() => $("modalInstInput").focus(), 100);
+    };
+
+    // Always-On Dock Buttons
+    $("waOrderBtn").onclick = () => {
+      const order = validateAndBuildOrder();
+      if (!order) return;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(order.body)}`, "_blank", "noopener");
+    };
+
+    $("emailOrderBtn").onclick = () => {
+      const order = validateAndBuildOrder();
+      if (!order) return;
+      window.location.href = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent(order.subject)}&body=${encodeURIComponent(order.body)}`;
+    };
+  </script>
+</body>
+</html>
